@@ -40,7 +40,7 @@ amelyeket kisebb számú integrációs és E2E teszt egészít ki.
 \subsubsection{Automatizált futtatás}
 
 A tesztek fejlesztése Windows 11 környezetben történt,
-Ubuntu Linux virtuális környezetben GitHub Actions alatt automatikus futtnak minden a master branchre tórténő commitot követően.
+Ubuntu Linux virtuális környezetben GitHub Actions alatt automatikusan futtnak minden a master branchre történő commitot követően.
 
  A projekt Node.js~24 futtatókörnyezetet használ. 
  Külső adatbázis vagy egyéb szolgáltatás nem szükséges, 
@@ -62,7 +62,7 @@ függvényét elszigetelten, az összes többi modultól függetlenül
 ellenőrizik. A tesztek a Node.js beépített \texttt{node:test}
 keretrendszerével valósultak meg.
 Külső könyvtár nélkül az elvárt értékek
-összehasonlítására a \texttt{node:assert/strict} modult szolgált.
+összehasonlítására a \texttt{node:assert/strict} modul szolgált.
  Az összes automatikus teszt a következő paranccsal futtatható: 
  \begin{verbatim} 
     pnpm --filter @fotoc/automata-core test 
@@ -73,7 +73,7 @@ A 12 darab unit teszt a \path{packages/automata-core/test/} mappában találhat�
 és a csomag összes nyilvánosan exportált
 függvényét lefedik. A tesztesetek kiválasztásakor a szemantikailag
 érdekes esetekre, köztük az előadáson bemutatott néhány
-példákra, valamint a hibás bemenetekre és a határesetekre fordult hangsúly.
+példára, valamint a hibás bemenetekre és a határesetekre fordult hangsúly.
 (\ref{fig:test-structure}.~ábra).
 
 \begin{figure}[htbp]
@@ -132,7 +132,7 @@ A tesztek a csomag moduljait négy tematikus csoport szerint mutatják be.
 \paragraph{Automaták}
 Az automaták csoport tesztjei a DVA, NDVA és DFA-minimalizáló modulok 
 legfontosabb funkcióit fedik le. A tesztek ellenőrzik az automaták szimulációit, 
-az elfogadási eredmények helyességét, az ε-átmenetek kezelését, a különböző
+az elfogadási eredmények helyességét, az $\varepsilon$-átmenetek kezelését, a különböző
 automatatípusok közötti átalakításokat, valamint a minimalizálási algoritmus 
 működését.
 Kiemelt szempont, hogy az átalakítások ne változtassák meg a felismert nyelvet.
@@ -145,9 +145,9 @@ Kiemelt szempont, hogy az átalakítások ne változtassák meg a felismert nyel
         \texttt{dfa.ts} & runDfa & DFA futás szimulációja, az elfogadás helyessége, a futási nyomvonal konzisztenciája \\ \hline
         \texttt{dfa.ts} & Hibakezelés & Ábécén kívüli szimbólumok felismerése. \\ \hline
         \texttt{dfa.ts} & dfaToNfa & DVA-->NFA átalakítás szerkezeti és átmeneti helyessége. \\ \hline
-        \texttt{nfa.ts} & epsilonClosure & Az ε-lezárt kiszámítása ε-mentes, láncos és köröses esetben. \\ \hline
+        \texttt{nfa.ts} & epsilonClosure & Az $\varepsilon$-lezárt kiszámítása $\varepsilon$-mentes, láncos és köröses esetben. \\ \hline
         \texttt{nfa.ts} & runNfa & állapothalmazok lépésenkénti változásának ellenőrzése. \\ \hline
-        \texttt{nfa.ts} & acceptsWord & Elfogadási feltétel vizsgálata normál, üres szavas és ε-átmenetes esetekben. \\ \hline
+        \texttt{nfa.ts} & acceptsWord & Elfogadási feltétel vizsgálata normál, üres szavas és $\varepsilon$-átmenetes esetekben. \\ \hline
         \texttt{nfa.ts} & determinize & Részhalmaz-konstrukció, csapdaállapot, sorbanállás kezelése. \\ \hline
         \texttt{minimize.ts} & reachableLayers & Elérhetetlen állapotok rétegenkénti eltávolítása. \\ \hline
         \texttt{minimize.ts} & equivalenceRounds & Ekvivalenciaosztályok iteratív finomítása. \\ \hline
@@ -158,7 +158,7 @@ Kiemelt szempont, hogy az átalakítások ne változtassák meg a felismert nyel
 \end{table}
 
 \newpage
-\paragraph{Kiemelt teszteset} A \texttt{minimize} egyik tesztje A teszt az eredeti és a minimalizált DFA-t ugyanazon bemeneteken futtatja, és ellenőrzi, hogy minden esetben azonos elfogadási eredményt adnak. Ez igazolja, hogy a minimalizálás nem változtatja meg a felismert nyelvet.
+\paragraph{Kiemelt teszteset} A \texttt{minimize} egyik tesztje az eredeti és a minimalizált DFA-t ugyanazon bemeneteken futtatja, és ellenőrzi, hogy minden esetben azonos elfogadási eredményt adnak. Ez igazolja, hogy a minimalizálás nem változtatja meg a felismert nyelvet.
 \begin{lstlisting}
     const lectureExample: Dfa = {
   states: ["q0", "q1", "q2", "q3", "q4", "q5", "q6"],
@@ -213,7 +213,7 @@ A grammatikák csoport egységtesztjei a levezetési algoritmusok,
         \texttt{normalform3.ts} & chainLayers / removeChains & Láncszabályok lezártja és eltávolítása. \\ \hline
         \texttt{normalform3.ts} & Nyelvmegőrzés & Az átalakítás ekvivalenciájának ellenőrzése. \\ \hline
         \texttt{normalform3.ts} & toNormalForm3Steps & Teljes átalakítási folyamat lépéseinek validálása. \\ \hline
-        \texttt{cyk.ts} & isChomskyNormalForm & CNF-feltételek ellenőrzése (ε, lánc, jobboldal hossza). \\ \hline
+        \texttt{cyk.ts} & isChomskyNormalForm & CNF-feltételek ellenőrzése ($\varepsilon$, lánc, jobboldal hossza). \\ \hline
         \texttt{cyk.ts} & cyk & Elfogadás/elutasítás, üres szó, táblázatméret. \\ \hline
         \texttt{cyk.ts} & cykDerivation & Visszakövetett levezetési sorozat érvényessége. \\ \hline
     \end{tabularx}
@@ -246,9 +246,9 @@ A csoport a Turing-gép és a veremautomata szimulátorok tesztjeit foglalja ös
         \texttt{turing.ts} & findTransition & Illeszkedő és hiányzó átmenetek kezelése. \\ \hline
         \texttt{turing.ts} & step & Egy lépés végrehajtása, a szalag kétirányú bővítésének kezelése. \\ \hline
         \texttt{turing.ts} & computeAllSteps & Teljes futássorozat és lépésszámkorlát kezelése. \\ \hline
-        \texttt{verem.ts} & parsePdaRules & Veremautomata szabályok feldolgozása ésnhibás sorok felismerése \\ \hline
+        \texttt{verem.ts} & parsePdaRules & Veremautomata szabályok feldolgozása és hibás sorok felismerése \\ \hline
         \texttt{verem.ts} & konfigurációk & Kezdőkonfiguráció, konfigurációmódosítás és egyedi azonosítás ellenőrzése.\\ \hline
-        \texttt{verem.ts} & epsilonClosure & ε-lépések lezártja, körnél megállás, végtelen növekedés levágása. \\ \hline
+        \texttt{verem.ts} & epsilonClosure & $\varepsilon$-lépések lezártja, körnél megállás, végtelen növekedés levágása. \\ \hline
         \texttt{verem.ts} & wordchecker & Elfogadás és elutasítás vizsgálata különböző elfogadási módok esetén. \\ \hline
         \texttt{verem.ts} & runningPda és utak & Elfogadó és legjobb futási utak meghatározása. \\ \hline
         \texttt{verem.ts} & isDeterministic & A determinisztikusság feltételének ellenőrzése. \\ \hline
@@ -258,7 +258,7 @@ A csoport a Turing-gép és a veremautomata szimulátorok tesztjeit foglalja ös
     \label{tab:test_models}
 \end{table}
 
-\paragraph{Kiemelt teszteset} A \texttt{verem.ts} modul egyik tesztje egy olyan PDA-t vizsgál, amelynek egyetlen szabálya ($\# \, q \to \# \, \# \, q$) ε-lépésenként növeli a vermet. A teszt ellenőrzi, hogy az \texttt{epsilonClosure} a \texttt{maxStack} korlát elérésekor leáll, és a \texttt{truncated} jelzőt igazra állítja.
+\paragraph{Kiemelt teszteset} A \texttt{verem.ts} modul egyik tesztje egy olyan PDA-t vizsgál, amelynek egyetlen szabálya ($\# \, q \to \# \, \# \, q$) $\varepsilon$-lépésenként növeli a vermet. A teszt ellenőrzi, hogy az \texttt{epsilonClosure} a \texttt{maxStack} korlát elérésekor leáll, és a \texttt{truncated} jelzőt igazra állítja.
 \begin{lstlisting}
 const pumpForever = pdaFrom(`# q -> # # q`, "#", "q", ["f"]);
 
@@ -306,7 +306,7 @@ test("minta 1. feladat", () => {
 \end{lstlisting}
 
 \subsection{Integrációs tesztek}
-A unit tesztek már bizonyították az egyes algoritmusok függvényei önállóan jól működnek, pont ahogy mi elvárjuk.
+A unit tesztek már bizonyították, hogy az egyes algoritmusok függvényei önállóan jól működnek, pont ahogy mi elvárjuk.
 Nézzük meg integrációs szinten, hogy az egymásra épülő komponensek
  helyesen működnek-e együtt. 
  Az Integrációs tesztelés a különálló modulok összekapcsolása után azok 
@@ -341,7 +341,7 @@ Itt azok a tesztek vannak, amelyek szöveges bemenetet értelmeznek, majd az ebb
     \centering
     \includegraphics[width=0.7\textwidth]{images/image2.png}
     \caption{A parseRegex, regexToNfa és nfaAccepts komponensek integrációjának ellenőrzése}
-    \label{fig:tesztelesi_szintek}
+    \label{fig:teszteles}
 \end{figure}
 
 \newpage
@@ -366,8 +366,7 @@ Itt azok a tesztek vannak, amelyek szöveges bemenetet értelmeznek, majd az ebb
 \subsubsection*{Több transzformációs lépés egymás után}
 
 A második csoportban több egymást követő transzformáció alkot feldolgozási láncot. Ezeknél nem az egyes lépések helyessége a fő kérdés, hanem az, hogy a teljes átalakítási folyamat megőrzi-e a leírt nyelvet.
-alakítanak. Az Vagyis akkor helyes, ha a kapott objektum ugyanazt a nyelvet írja le, mint a kiindulási.
-
+alakítanak. Vagyis akkor helyes, ha a kapott objektum ugyanazt a nyelvet írja le, mint a kiindulási.
 \begin{table}[H] \centering \begin{tabularx}{\textwidth}{X X} \hline 
     \textbf{Tesztcsoport} & \textbf{Leírás} \\ \hline 
     \texttt{[INT] DFA → dfaToNfa → determinize} & A körmenet (DFA→NFA→DFA) után az elfogadási viselkedés 
@@ -422,9 +421,11 @@ Az integrációs tesztek igazolták,
 hogy az egyes komponensek és algoritmusok együttműködése helyes. 
 Ennek kiegészítéseként végponttól végpontig (end-to-end, E2E) tesztek manuálisan futtatásra került sor a React-alapú felhasználói felületen keresztül.
 
-Ezek a tesztek a rendszer használatát a felhasználó szemszögéből vizsgálták, és azt ellenőrizték, hogy a különböző funkciók a teljes alkalmazásban flowban
+Ezek a tesztek a rendszer használatát a felhasználó szemszögéből vizsgálták, és azt ellenőrizték, 
+hogy a különböző funkciók a teljes alkalmazásban
 elvárásnak megfelelően működnek.
-Az E2E tesztelés a bevezetőben felvázolt user story-kra fókuszál, a tananyagok közötti navigációra, a vizualizációk használatára, a kvízek kitöltésére,
+Az E2E tesztelés a bevezetőben felvázolt user story-kra fókuszál, a tananyagok közötti navigációra, 
+a vizualizációk használatára, a kvízek kitöltésére,
  valamint az állapotmegőrzési funkciókra. 
 A tesztek során a bemenetektől a felhasználó számára megjelenő eredményekig a teljes folyamat ellenőrzésre került.
 
@@ -432,7 +433,7 @@ A folyamatok helyességének vizsgálata mellett külön felhasználói felület
  Ezek célja a megjelenítés, a visszajelzések, valamint az alkalmazás használhatóságának vizsgálata volt.
 
 \label{sec:e2e}
-Az E2E teszteseteket az felületen, Chrome, Edge és
+Az E2E teszteseteket a felületen, Chrome, Edge és
 Firefox böngészőben hajtom végre. Egy teszteset akkor sikeres, ha a
 tényleges eredmény megegyezik az elvárttal, és a böngésző konzolján nem
 jelenik meg hiba.
@@ -458,7 +459,7 @@ Ezek célja az alkalmazás megjelenésének, használhatóságának és vizuáli
 A tesztek a matematikai jelölések helyes renderelésére, a navigáció működésére, a vizualizációs vezérlők állapotára, valamint a 
 különböző megjelenítési módokra és képernyőméretekre fókuszáltak.
 \begin{table}[H] \centering \small \begin{tabularx}{\textwidth}{|l|X|c|} \hline \textbf{UI ellenőrzés} & \textbf{Vizsgálat} & \textbf{Eredmény} \\ \hline 
-Matematikai szimbólumok megjelenítése & Az $\varepsilon$, $\emptyset$, $\rightarrow$ és egyéb speciális jelölések helyesen jelennek radnom 3 kiválaszott oldalon. & Sikeres \\ \hline 
+Matematikai szimbólumok megjelenítése & Az $\varepsilon$, $\emptyset$, $\rightarrow$ és egyéb speciális jelölések helyesen jelennek random 3 kiválaszott oldalon. & Sikeres \\ \hline 
 Navigáció konzisztenciája & A menüpontok és navigációs elemek minden oldalon megfelelően működnek. & Sikeres \\ \hline 
 Hibaüzenetek megjelenítése & Hibás bemenet esetén egyértelmű visszajelzés jelenik meg a felhasználó számára. & Sikeres \\ \hline 
 Sötét és világos téma & A témaváltás minden komponens megjelenését megfelelően módosítja. & Sikeres \\ \hline 

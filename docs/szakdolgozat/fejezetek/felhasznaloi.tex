@@ -27,8 +27,8 @@ A futtatáshoz az alábbi szoftverek szükségesek:
 \begin{itemize}
   \item \textbf{Node.js 24} (\url{https://nodejs.org}), amely lehetővé teszi a JavaScript alapú alkalmazások futtatását a számítógépen. 
   \item \textbf{pnpm 12.6}: \texttt{npm install -g pnpm@12.6.0}, amely automatikusan telepíti és kezeli az alkalmazás működéséhez szükséges csomagokat.
-
-Hogyha, ezek már telepítve vannak, az alkalmazás az alábbi lépésekkel indítható el:
+\end{itemize}
+Ha ezek már telepítve vannak, az alkalmazás az alábbi lépésekkel indítható el:
 
 \begin{enumerate}
   \item A projekt forráskódjának letöltése: 
@@ -47,7 +47,7 @@ Hogyha, ezek már telepítve vannak, az alkalmazás az alábbi lépésekkel ind�
   Ez a lépés automatikusan letölti a program futtatásához szükséges kiegészítő könyvtárakat.
   \item Indítás: 
   \begin{lstlisting} 
-    ppnpm --filter web dev
+    pnpm --filter web dev
   \end{lstlisting}  
   \item A sikeres indítást követően az alkalmazás a böngészőből a \texttt{http://localhost:5173} címen érhető el.
 \end{enumerate}
@@ -64,17 +64,17 @@ A fenti „Az alkalmazás elérése” szekcióban bemutatott hivatkozás a rend
  A főoldal rövid ismertetőt tartalmaz az alkalmazás céljáról és használatáról, valamint innen indulva érhető el az összes témakör.
 A navigációt a lap tetején elhelyezett, minden oldalon elérhető fejléc biztosítja. 
 A fejléc bal oldalán található a házikó ikon, amely a főoldalra vezet vissza.
- Mellette kettő lenyíló menü érhető el: 
+ Mellette két lenyíló menü érhető el: 
  \begin{itemize}
 
-    \item Számításelmélet I
+    \item Számításelmélet I.
     \item Számításelmélet II.
 
  \end{itemize}
 
 
-A Számításelmélet I menü az első féléves anyagot, míg a Számításelmélet II menü a második félév témaköreit tartalmazza.
- A témakörök menün belüli sorrendje az előadások haladását követik,
+A Számításelmélet I. menü az első féléves anyagot, míg a Számításelmélet II. menü a második félév témaköreit tartalmazza.
+ A témakörök menün belüli sorrendje az előadások haladását követi,
  így a hallgatók a tananyag felépítésének megfelelően ezt szépen követve, járhatják be az egyes fejezeteket.
 
  A lenyíló listában pici pipa jelöli azokat az oldalakat,
@@ -121,7 +121,7 @@ A fejlécben lévő ház ikonra kattintva a user bármikor, bármely oldalról, 
     \centering
     \includegraphics[width=0.7\textwidth]{images/userdoksi_fooldal1.png}
     \caption{Főoldal és megnyitott témakörválasztó menü (A Számításelmélet I)}
-    \label{fig:főoldal menü1}
+    \label{fig:fooldal_menu1}
 \end{figure}
 % Mit mutass be:
 %   - ragadós fejléc: FOTOC logó/ikon (home link), két lenyíló menü (Számításelmélet I / II), sötét–világos mód kapcsoló
@@ -198,7 +198,7 @@ NP-teljesség                              & ---                   & \checkmark 
 \bottomrule
 \end{tabular}
 \caption{Az alkalmazásban elérhető témakörök interaktív moduljaikkal és kvízeikkel}
-\label{tab:temakorok}
+\label{tab:temakorok2}
 \end{table}
 
 \mbox{}
@@ -206,7 +206,7 @@ NP-teljesség                              & ---                   & \checkmark 
 \subsection{Haladáskövetés és megjelenés} 
 Az alkalmazás automatikusan nyomon követi, 
 hogy a felhasználó melyik témaköröket nyitotta már meg. 
-Egy témakör első megnyitását követően a navigációs menüben egy pipa jelenik meg az adott oldal mellett a lenyíló mneüben.
+Egy témakör első megnyitását követően a navigációs menüben egy pipa jelenik meg az adott oldal mellett a lenyíló meüben.
  A menü alján található számláló megmutatja, hogy az adott témakörcsoportból hány oldal került már megnyitásra.
   Ez segítséget nyújt a tananyag feldolgozásának követésében. 
   A fejléc jobb oldalán található nap/hold ikon, ennek segítségével a felhasználó bármikor válthat a világos és a sötét megjelenési mód között.
@@ -217,7 +217,7 @@ Egy témakör első megnyitását követően a navigációs menüben egy pipa je
   A tárolt adatok a böngésző helyi adatainak törlésével visszaállíthatók alaphelyzetbe.
 \mbox{}
 
-\section{Interakív modulok használata}
+\section{Interaktív modulok használata}
 Az alkalmazás több témakörhöz interaktív modult biztosít.
  Ezek a modulok, az adott témakörhöz kapcsolódó automaták, algoritmusok és egyéb számításelméleti 
  modellek kipróbálását biztosítja.
@@ -234,7 +234,7 @@ A következő alfejezetekben az egyes interaktív modulok használata olvasható
 Az első és talán a legegyszerűbb modul a legelső, vagyis az "Alapok 1: ábécé, szavak, műveletek" témát egészíti ki. 
 A modul az alábbi szóműveletek eredményét jeleníti meg egy megadott szó alapján: \begin{itemize} \item hossz ($|u|$), \item tükörkép ($u^R$), \item konkatenáció egy másik szóval ($uv$), \item hatványozás ($u^n$), \item prefixek és valódi prefixek, \item szuffixek és valódi szuffixek. \end{itemize}
 Mindkét szó és a kitevő input szövegmezőkben adható meg az eredmény a \emph{Számol} gombra frissül.
- Az mintán az első szó \texttt{abc},
+ A mintán az első szó \texttt{abc},
  a második szó \texttt{ba}, a kitevő pedig \texttt{2}. 
  A második szó csak a konkatenáció művelet eredményét befolyásolja. 
  \begin{figure}[H] \centering 
@@ -247,7 +247,7 @@ Mindkét szó és a kitevő input szövegmezőkben adható meg az eredmény a \e
     \centering
     \includegraphics[width=0.5\textwidth]{images/userdoksi_szomuveletek2.png}
 \caption{A megadott bemenethez tartozó eredmények}
-    \label{fig:főoldal menü1}
+    \label{fig:szomuveletek_eredmeny}
 \end{figure}
 
 \newpage
@@ -258,8 +258,9 @@ Mindkét szó és a kitevő input szövegmezőkben adható meg az eredmény a \e
 %   - három előre beállított példa: reguláris, CF és CS grammatika
 % Kérdések: Milyen formátumban kell megadni a szabályokat? Mi történik ha a szó nem vezethető le?
 
-A grammatikai levezetés modul a generatív grammatikák és a Redukált grammatika és Chomsky-normálforma témakörök gyakorlását segíti. A felhasználó saját nyelvtant adhat meg,
-szerkesztése során megadhatók a szabályok, a terminális és nemterminális szimbólumok halmaza, valamint a kezdőszimbólum. 
+A grammatikai levezetés modul a generatív grammatikák és a Redukált grammatika és Chomsky-normálforma témakörök
+ gyakorlását segíti. A felhasználó saját nyelvtant adhat meg.
+Ennek szerkesztése során megadhatók a szabályok, a terminális és nemterminális szimbólumok halmaza, valamint a kezdőszimbólum. 
 A szabályokat \texttt{A -> x} formában kell megadni, a \texttt{->} baloldalán a kiinduló szímbolum, jobb oldalán pedig az a szimbólumsorozat szerepel, amelyre az adott nemterminális átírható. 
 A levezetés során a felhasználó kiválaszt egy alkalmazható szabályt, 
 majd megadja, hogy az aktuális szó melyik előfordulására szeretné alkalmazni.
@@ -271,15 +272,15 @@ a modul jelzi, hogy a levezetés befejeződött.
 A \emph{Vissza} gombbal az utolsó lépés visszavonható, az \emph{Újrakezdés} gombbal pedig a levezetés a kezdőszimbólumtól indítható újra.
  \begin{figure}[H] \centering 
   \includegraphics[width=1.0\textwidth]{images/userdoksi_grammatika.png} 
-  \caption{Grammatika module} 
-  \label{fig:szomuveletek_input} 
+  \caption{Grammatika module}
+  \label{fig:grammatika_modul}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\textwidth]{images/userdoksi_grammatika2.png}
 \caption{A levezetés menete}
-    \label{fig:főoldal menü1}
+    \label{fig:grammatika_levezetes}
 \end{figure}
 
 
@@ -297,8 +298,7 @@ A Chomsky-osztályozó modul egy megadott grammatikáról állapítja meg, hogy 
 A grammatika megadásának formátuma azonos a grammatikai levezetés modulnál 
 leírtakkal.
 A beírt grammatikát a modul azonnal elemzi: 
-minden egyes szabályhoz egy táblázatban mutatja meg, h
-ogy az a 0-s, 1-es, 2-es és 3-as típus feltételeit teljesíti-e ($\checkmark$ jel), vagy sem (--).
+minden egyes szabályhoz egy táblázatban mutatja meg, hogy az a 0-s, 1-es, 2-es és 3-as típus feltételeit teljesíti-e ($\checkmark$ jel), vagy sem (--).
 
 Az 1-es típus (környezetérzékeny) esetén a modul a szabályokra rámutatva megjeleníti 
 a talált $u_1 A u_2 \to u_1 v u_2$ felbontást is (az egér ráhúzásával látható).
@@ -314,7 +314,7 @@ Végeredményként a modul kiírja a grammatika típusát (pl. $\mathcal{G}_2$).
     \centering
     \includegraphics[width=1.0\textwidth]{images/chomsky.png}
 \caption{Chomsky module a példabemenetre}
-    \label{fig:főoldal menü1}
+    \label{fig:chomsky_modul}
 \end{figure}
 
 
@@ -338,13 +338,13 @@ A lejátszást a vezérlőgombokkal (elejére, vissza, lejátszás/megállítás
     \centering
     \includegraphics[width=0.7\textwidth]{images/normal3kezdo.png}
 \caption{3-as normálformára hozó module}
-    \label{fig:főoldal menü1}
+    \label{fig:normal3_kezdo}
 \end{figure}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{images/normal3form2.png}
-\caption{3-as normálformára hozó module működés közben}
-    \label{fig:főoldal menü1}
+\caption{3-as normálformárahozó module működés közben}
+    \label{fig:normal3_mukodes}
 \end{figure}
 
 \subsection{Reguláris kifejezés ellenőrző}
@@ -355,7 +355,7 @@ kifejezések gyakorlását.
 A feladatok között a felület tetején található sorszámozott gombokkal lehet váltani.
 
 A modulban az elméleti reguláris kifejezés szintaxisa érvényes.
- Az input szintaxis beírásához, a billentyűzet mellett gombok egészítik a kifejezések
+ Az input szintaxis beírásához, a billentyűzet mellett gombok segítik a kifejezések
 bevitelét.
 Az ellenőrzés eredménye háromféle lehet:
 \begin{itemize} 
@@ -367,7 +367,7 @@ Hibás szintaxis esetén a rendszer hibaüzenetet jelenít meg. A feladatokhoz e
     \centering
     \includegraphics[width=0.7\textwidth]{images/regularis1.png}
 \caption{Reguláris kifejezés ellenőrző modul: egy bemenet ellenőrzése}
-    \label{fig:főoldal menü1}
+    \label{fig:regularis_ellenorzo}
 \end{figure}
 
 
@@ -407,8 +407,9 @@ Ez a modul a nemdeterminisztikus véges automaták determinizálását szemlélt
   bemutatva a reguláris nyelvtanok és a véges automaták közötti megfeleltetést. 
 \end{itemize}
 
-A user interakció a navigációra szűkül ennél a példák közüli válsztás után.
-A lejátszást a vezérlőgombokkal (elejére, vissza, lejátszás/megállítás, előre, végére) és a csúszkával lehet irányítani,a sebessége is állítható (lassú/közepes/gyors).
+A példák közüli választás után a user interakció a navigációra szűkül.
+A lejátszást a vezérlőgombokkal (elejére, vissza, lejátszás/megállítás, előre, végére) és a csúszkával lehet 
+irányítani, a sebessége is állítható (lassú/közepes/gyors).
 A folyamat végén összefoglaló jelenik meg az elkészült DVA állapotainak számáról 
   és az esetleges csapdaállapotról.
 
@@ -462,12 +463,12 @@ egy környezetfüggetlen grammatikából.
   \item \textbf{Vizsgált szó:} a jobb oldalon a grammatika input alatt, egy külön szövegmezőbe írható, üresen hagyva az $\varepsilon$ szóra fut.
 \end{itemize}
 
-Az algoritmus folyamatát és végül az eredménye egy háromszög alakú táblázatban jelenik meg:
+Az algoritmus folyamata és végül az eredménye egy háromszög alakú táblázatban jelenik meg:
  minden cella tartalmazza azon nemterminálisok halmazát, amelyek az adott részszóból levezethetők. A
   modul kiírja, hogy a teljes szó levezethető-e (vagyis a kezdőszimbólum szerepel-e a csúcscellában),
    és ha igen, megad egy lehetséges levezetést is.
 
-Működés közben kiirásra kerül, hogy az adott részszóra melyik kettévágásokat próbálta ki az algoritmus,
+Működés közben kiirásra kerül, hogy az adott részszóra melyik kettévágásokat próbálta ki,
 egy vágásra víve az egeret látszik a hozzá tartozó két cella.
 \begin{figure}[H]
     \centering
@@ -479,7 +480,7 @@ egy vágásra víve az egeret látszik a hozzá tartozó két cella.
     \centering
     \includegraphics[width=0.7\textwidth]{images/cyk.png}
 \caption{CYK-vizualizátor levezetés közben}
-    \label{fig:főoldal menü1}
+    \label{fig:cyk_levezetes}
 \end{figure}
 \subsection{Veremautomata labor}
 
@@ -510,13 +511,13 @@ A bemeneti szót a \emph{Bemeneti szó} mezőbe kell beírni,
     \centering
     \includegraphics[width=0.7\textwidth]{images/vereminput.png}
 \caption{Veremautomata bemeneti modulja, példabemenettel}
-    \label{fig:főoldal menü1}
+    \label{fig:verem_bemenet}
 \end{figure}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{images/cyk.png}
-\caption{Veremaoutmata futtatás közben}
-    \label{fig:főoldal menü1}
+    \includegraphics[width=0.7\textwidth]{images/veremmunkakozben.png}
+\caption{Veremautomata futtatás közben}
+    \label{fig:verem_futtas}
 \end{figure} 
 
 \subsection{Turing-gép szimulátor}
@@ -560,7 +561,8 @@ A bal oldali panelen a formula szerkezeti fája jelenik meg,
  kiemelve az éppen kiértékelt részformulát. Az animáció a teljes fa megjelenítésétől indul, 
  majd oszloponként tölti fel az igazságtáblázatot.
   A lejátszásvezérlővel lépésenként vagy automatikusan követhető a kiértékelés. 
-  Az elkészült táblázat alapján a modul kigombra megjeleníti a formula \textbf{DNF} és \textbf{KNF} alakját is.
+  Az elkészült táblázat alapján a modul megjeleníti a formula \textbf{DNF} és \textbf{KNF} alakját is. Ezt 2 gombbal ajánlja ki a usernek.
+
 
 \section{Kvízek}
 Néhány témakörhöz  önellenőrző kvíz tartozik, amely segít a tananyag elsajátításának
@@ -568,11 +570,11 @@ Néhány témakörhöz  önellenőrző kvíz tartozik, amely segít a tananyag e
  A kérdések két nehézségi szintre vannak bontva: 
  \textit{Könnyű} és \textit{Nehezebb} feladatokra. 
  A felhasználó feleletválasztós kérdések segítségével tesztelheti tudását, ahol 
- minden kérdéshez négy lehetséges válasz (A, B, C) tartozik.
+ minden kérdéshez általában 3 lehetséges válasz (A, B, C) tartozik.
 A válasz kiválasztása után a rendszer azonnal visszajelzést ad. 
 Helyes válasz esetén a kiválasztott lehetőség zöld színnel jelenik meg, 
 hibás válasz esetén pedig piros színnel. Minden válasz után rövid magyarázat 
-olvasható, amely segít megérteni a helyes vgay helytelen megoldás mögött álló elméleti hátteret.
+olvasható, amely segít megérteni a helyes vagy helytelen megoldás mögött álló elméleti hátteret.
 A kvíz végén összesítő eredmény jelenik meg az elért pontszámmal. 
 Az \textit{Újrakezdés} gomb segítségével a teszt bármikor újra kitölthető. 
 Az aktuális állapot és az eredmények a böngésző helyi tárhelyén tárolódnak, 
@@ -581,13 +583,13 @@ Az aktuális állapot és az eredmények a böngésző helyi tárhelyén tárol�
     \centering
     \includegraphics[width=0.7\textwidth]{images/kviz.png}
 \caption{Kvízek kiértékelése}
-    \label{fig:főoldal menü1}
+    \label{fig:kviz_kiertekeles}
 \end{figure}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{images/kviz2.png}
 \caption{Kvízek az összesítő eredménye és az Újrakezdés gomb }
-    \label{fig:főoldal menü1}
+    \label{fig:kviz_eredmeny}
 \end{figure} 
 
 
