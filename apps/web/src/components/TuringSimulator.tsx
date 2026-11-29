@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { computeAllSteps, type TuringMachine } from "@fotoc/automata-core";
 import { PlayerControls } from "./PlayerControls";
 import { usePlayer } from "./usePlayer";
@@ -10,8 +10,7 @@ type Props = {
 };
 
 export function TuringSimulator({ tm, initialWord = "" }: Props) {
-  const [word, setWord] = useState(initialWord);
-  const steps = useMemo(() => computeAllSteps(tm, word), [tm, word]);
+  const steps = useMemo(() => computeAllSteps(tm, initialWord), [tm, initialWord]);
   const player = usePlayer(steps.length);
   const config = steps[player.index];
   const isLast = player.index === player.last;
