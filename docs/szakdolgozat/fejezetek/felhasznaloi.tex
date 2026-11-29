@@ -115,7 +115,7 @@ Környezetfüggő és 0-típusú nyelvek        & \\
 \label{tab:temakorok}
 \end{table}
 
-A fejlécben lévő ház ikonra kattintva a user bármikor, bármely oldalról, visszatérhet a főoldalra, így a navigáció a rendszer minden pontján egyszerűen elérhető.
+A fejlécben lévő ház ikonra kattintva a felhasználó bármikor, bármely oldalról, visszatérhet a főoldalra, így a navigáció a rendszer minden pontján egyszerűen elérhető.
 
 \begin{figure}[H]
     \centering
@@ -380,7 +380,7 @@ Hibás szintaxis esetén a rendszer hibaüzenetet jelenít meg. A feladatokhoz e
 % Kérdések: Hogyan adható meg a bemeneti szó? Mit jelent a zöld/piros kiemelés? Hány lépésig megy vissza?
 
 A determinisztikus véges automata témakörhöz tartozó modul egy (DVA) szimulátora,
- amely az automata futását lépésenkénti animációval jeleníti meg egy user által állítható bemenetre.
+ amely az automata futását lépésenkénti animációval jeleníti meg egy felhasználó által megadható bemenetre.
 A bemeneti szót egy szövegmezőbe kell beírni az elfogadott ábécé ($\Sigma$) a mező mellett olvasható.
 Üres szó megadásához elegendő üresen hagyni a mezőt (az automata az $\varepsilon$ szóra is futtatható).
 A szimulátorban a bemeneti szó betűi külön gombként jelennek meg, így a felhasználó tetszőleges lépésre 
@@ -393,7 +393,7 @@ térni. A leolvasás végén a modul egyértelműen jelzi, hogy a szó elfogadá
     \centering
     \includegraphics[width=0.7\textwidth]{images/nemdet.png}
 \caption{(DVA) szimulátor menet közben}
-    \label{fig:főoldal menü1}
+    \label{fig:dva_szimulator}
 \end{figure}
 
 \subsection{Nemdeterminisztikus véges automata témakör moduleja}
@@ -407,7 +407,7 @@ Ez a modul a nemdeterminisztikus véges automaták determinizálását szemlélt
   bemutatva a reguláris nyelvtanok és a véges automaták közötti megfeleltetést. 
 \end{itemize}
 
-A példák közüli választás után a user interakció a navigációra szűkül.
+A példák közüli választás után a felhasználói interakció a navigációra szűkül.
 A lejátszást a vezérlőgombokkal (elejére, vissza, lejátszás/megállítás, előre, végére) és a csúszkával lehet 
 irányítani, a sebessége is állítható (lassú/közepes/gyors).
 A folyamat végén összefoglaló jelenik meg az elkészült DVA állapotainak számáról 
@@ -417,7 +417,7 @@ A folyamat végén összefoglaló jelenik meg az elkészült DVA állapotainak s
     \centering
     \includegraphics[width=0.7\textwidth]{images/nemdeter.png}
 \caption{determinizáló module}
-    \label{fig:főoldal menü1}
+    \label{fig:ndva_determinizalo}
 \end{figure}
 
 
@@ -443,13 +443,13 @@ amely az ekvivalenciaosztályokból létrehozott új állapotokat tartalmazza.
     \centering
     \includegraphics[width=0.7\textwidth]{images/mini.png}
 \caption{DFA-minimalizáló modul működés közben}
-    \label{fig:főoldal menü1}
+    \label{fig:dfa_mini_muk}
 \end{figure}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{images/minimegoldas.png}
 \caption{DFA-minimalizáló modul eredménye}
-    \label{fig:főoldal menü1}
+    \label{fig:dfa_mini_eredmeny}
 \end{figure}
 
 \subsection{CYK vizualizátor}
@@ -474,7 +474,7 @@ egy vágásra víve az egeret látszik a hozzá tartozó két cella.
     \centering
     \includegraphics[width=0.7\textwidth]{images/cykmuk.png}
 \caption{CYK-vizualizátor module}
-    \label{fig:főoldal menü1}
+    \label{fig:cyk_muk}
 \end{figure}
 \begin{figure}[H]
     \centering
@@ -532,7 +532,7 @@ A futást animálva tudja végigkövetni.
   \item \textbf{Kezdőállapot ($q_0$):} az indulási állapot.
   \item \textbf{Elfogadó állapot ($q_i$):} ebbe az állapotba kerülve a gép elfogadja a szót.
   \item \textbf{Elutasító állapot ($q_n$):} ebbe az állapotba kerülve a gép elutasítja a szót.
-  \item \textbf{Blank szimbólum ($\square$):} az üres cellák szimbóluma, alapértelmezetten \texttt{□}.
+  \item \textbf{Blank szimbólum ($\square$):} az üres cellák szimbóluma, alapértelmezetten $\square$.
 \end{itemize}
 
 A panel alatt megjelenik az állapotok halmaza és az átmenetek száma. 
@@ -561,7 +561,7 @@ A bal oldali panelen a formula szerkezeti fája jelenik meg,
  kiemelve az éppen kiértékelt részformulát. Az animáció a teljes fa megjelenítésétől indul, 
  majd oszloponként tölti fel az igazságtáblázatot.
   A lejátszásvezérlővel lépésenként vagy automatikusan követhető a kiértékelés. 
-  Az elkészült táblázat alapján a modul megjeleníti a formula \textbf{DNF} és \textbf{KNF} alakját is. Ezt 2 gombbal ajánlja ki a usernek.
+  Az elkészült táblázat alapján a modul megjeleníti a formula \textbf{DNF} és \textbf{KNF} alakját is, amelyek két gombbal jeleníthetők meg.
 
 
 \section{Kvízek}

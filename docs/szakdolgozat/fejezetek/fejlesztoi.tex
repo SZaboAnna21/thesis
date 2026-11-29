@@ -1,13 +1,11 @@
-\chapter{Fejlesztői dokumentáció}
+﻿\chapter{Fejlesztői dokumentáció}
 \label{ch:impl}
 
 \section{Követelményelemzés és specifikáció}
 \label{sec:req}
 
-A fejlesztés és kód írás megkezdése előtt fontos egy rövid felmérést vagyis kutatást
-végeznünk és bizonyos szempontok alapján meg kell vizsgálnunk a feladatot.
-A rendszer fejlesztésének első lépése mindig a követelmények meghatározása és ezek dokumentálása.
-A specifikáció elkészítése.
+A fejlesztés megkezdése előtt szükséges a feladat és a rendszer megvalósíthatóságának felmérése.
+A rendszer fejlesztésének első lépése a követelmények meghatározása, dokumentálása és a specifikáció elkészítése.
  A követelményelemzés során tisztázzuk a felhasználói igényeket, a rendszerrel szemben támasztott elvárásainkat,
 valamint azokat a korlátokat és feltételeket, amelyek a fejlesztést befolyásolják.
 
@@ -40,7 +38,7 @@ A rendszer által végzett algoritmusok viszonylag kis méretű véges bemenetek
 A fejlesztés időkeretét egy egyetemi félév adja. Ennek megfelelően a funkciók prioritások szerint 
 kerülnek megvalósításra, és az alacsonyabb prioritású elemek szükség esetén későbbi bővítésként kezelhetők.
 
-A karbantartása egyszerű, ezt támogatja a, moduláris felépítés. 
+A karbantartása egyszerű, ezt támogatja a moduláris felépítés. 
 Az üzleti logika elkülönül a felhasználói felülettől.
 Így új funkciók hozzáadása vagy meglévő funkciók módosítása nem igényli a teljes rendszer
 átírását. A karbantartást tovább segíti a Git alapú verziókezelés.
@@ -51,16 +49,13 @@ Az üzleti logika elkülönül a felhasználói felülettől.
 %----------------------------------------------------------------------
 
 \subsubsection{Források és célcsoport}
-A termék tartalma, az előadások anyagára, órai jegyzetekre, valamit saját hallgatói 
+A termék tartalma az előadások anyagára, órai jegyzetekre, valamint saját hallgatói
 tapasztalatra épül elsősorban.
 
- A célcsoport a Számításelmélet alapjai I--II. tárgy hallgatói, vizsgára készülők, 
- valamit az anyag mélyebb megértésére törekvő hallgatók.
+ A célcsoport a Számításelmélet alapjai I--II. tárgy hallgatói, vizsgára készülők,
+ valamint az anyag mélyebb megértésére törekvő hallgatók.
 
 \subsubsection{Hatókör}
-% thesis.tex: "A rendszer célja és hatóköre" szöveg + tab:in_scope
-% JAVÍTANDÓ: nincs grafikus automataszerkesztő; a táblázat oszlopdefiníciója {l X} legyen
-% + ide jön a témakör–modul táblázat (tab:temakorok)
 A szakdolgozat hatókörébe egy webalapú, oktatást támogató alkalmazás
 tervezése és megvalósítása tartozik, amely a Számításelmélet
 alapjai I--II. tárgy egyes témaköreinek megértését segíti interaktív
@@ -188,9 +183,7 @@ Külső interfészei ezért a~\ref{tab:interfaces}.~táblázatban felsoroltakra 
 
 %----------------------------------------------------------------------
 \subsection{Funkcionális követelmények}
-%--bevezesres kicsi szoveg
 %----------------------------------------------------------------------
-% TODO: FK-3 ("minden témakörhöz") a végén ellenőrizni
 \begin{compactdesc}
     \item[FK-1] A rendszer biztosítsa a Számításelmélet alapjai I--II.
           tárgy témaköreinek elérését és kiválaszthatóságát, a tárgy
@@ -226,7 +219,7 @@ egyes algoritmusok és modellek működését.
 Saját bemenetet adhat meg, amelyre a rendszer automatikusan
 kiértékelést és visszajelzést ad majd a vizualizációval támogatott algoritmust is futtatja rajta.
 
-A témaköröknél, ahol elérhetőek, a hallgató kvíz fomrában és kérdésekkel tudja ellenőrizni tudását.
+A témaköröknél, ahol elérhetőek, a hallgató kvíz formában és kérdésekkel tudja ellenőrizni tudását.
 A felhasználónak a haladását és a beállításait a rendszer megőrzi, így a későbbi látogatáskor 
 folytathatja a tanulást.
 
@@ -275,7 +268,7 @@ fejléc látható, amelyben a két félév témakörei egy-egy lenyíló
 menüből érhetők el.
 A főoldal részei: 
 \begin{compactdesc}
-    \item(1) fejléc anavigációval, 
+    \item(1) fejléc a navigációval,
     \item(2) rövid bemutatkozó szöveg, 
     \item(3) lábléc, 
     \item(4) a fejlécből lenyíló, tematikus sorrendű témakörlista.
@@ -290,7 +283,7 @@ A főoldal részei:
 
 \clearpage
 
-Egy témakör oldala felülről lefelé haladva ígyépül fel: 
+Egy témakör oldala felülről lefelé haladva így épül fel:
 \begin{compactdesc}
     \item(1) a helyet mutató morzsamenü és a cím, 
     \item(2) az elméleti összefoglaló tartalomblokkjai,
@@ -298,12 +291,12 @@ Egy témakör oldala felülről lefelé haladva ígyépül fel:
     \item(4) a \emph{Teszteld magad!} szakasz a kvízkérdésekkel. 
 \end{compactdesc}
 
-A (3) és (4) szakaszok akkor jelennek meg, ha a témakörhöz tartozik interaktív modul, és vagy kvíz.
+A (3) és (4) szakaszok akkor jelennek meg, ha a témakörhöz tartozik interaktív modul és/vagy kvíz.
 
 
 \begin{figure}[H]
     \centering
-    \resizebox{!}{0.65\textheight}{\input{fejezetek/abrak/ui-temakor.tex}}
+    \resizebox{!}{0.7\textheight}{\input{fejezetek/abrak/ui-temakor.tex}}
     \caption{Egy témakör oldalának vázlata}
     \label{fig:module}
 \end{figure}
@@ -345,7 +338,7 @@ mutatja be.
                        & a DVA definíciója \\ \hline
         Kvízkérdés     & kérdés, válaszlehetőségek, helyes válasz,
                          magyarázat
-                       & „Elfogadja-e az automata az \emph{abba} szót?”\hline
+                       & „Elfogadja-e az automata az \emph{abba} szót?” \\ \hline
     \end{tabularx}
     \caption{A tananyag felépítése}
     \label{tab:data-logical}
@@ -381,12 +374,11 @@ A fejlesztés megkezdése előtt olyan kérdéseket kell körüljárni, mint pé
 készüljön az alkalmazás, milyen nyelven és keretrendszerrel, hol
 tárolja az adatokat, és hogyan kerüljön a felhasználókhoz. Ebben a
 szakaszban minden döntési pontnál bemutatom a szóba jöhető
-alternatívákat, végül végleges választást és annak
-indoklását. \ref{sec:tech-choice}
+alternatívákat, végül a végleges választást és annak indoklását.
 
 \subsubsection{Értékelési szempontok}
 
-Az alternatívákat az alábbi szempontokat ifgelembe véve vizsgáltam.
+Az alternatívákat az alábbi szempontokat figyelembe véve vizsgáltam.
 A szempontok a követelményekből és a megvalósíthatósági elemzésből
 következnek.
 
@@ -694,9 +686,10 @@ Az előző szakasz a technológiai döntéseket és azok indoklását mutatta be
 A következőkben mélyebbre megyünk és a rendszer logikai felépítését ismertetem részletesebben. 
 Bemutatom, hogy milyen főbb egységekből épül fel a rendszer, milyen felelősségi 
 körökkel rendelkeznek ezek az egységek, valamint hogyan kapcsolódnak egymáshoz. 
-Az tervezés fejezet ezen: architektúra leírása a C4-modell első két szintjét mutatja be: először a rendszert
-a környezetében (rendszerkörnyezet), majd a fő építőelemeit (csomagok és rétegek)
-mutatom be. A harmadik szint és negyedik vagyis a komponensek felépítése majd a konkét kódok, függvények 
+Ez a szakasz a rendszer logikai felépítését ismerteti részletesebben,
+és a C4-modell első két szintjét mutatja be: először a rendszert a környezetében (rendszerkörnyezet),
+majd a fő építőelemeit (csomagok és rétegek). A harmadik és negyedik szint,
+vagyis a komponensek felépítése és a konkrét kódok, függvények
 az Implementáció fejezetben kapnak helyet (\ref{sec:impl-web}.~szakasz).
 
 \subsubsection{Rendszerkörnyezet}
@@ -749,13 +742,13 @@ A felosztást a következő szabályok tartják egyben:
 \begin{compactitem}
     \item a függőség iránya mindig a megjelenítési rétegtől a másik kettő
           felé mutat, a \texttt{content} és az \texttt{automata-core} nem
-          ismeri a webalkalmazást. A nyíl 1 irányú csak!
+          ismeri a webalkalmazást, a függőségi nyíl tehát egyirányú;
     \item a \texttt{content} és az \texttt{automata-core} is
           függetlenek egymástól, a tananyag csak egy szöveges azonosítóval hivatkozik a
-          hozzá tartozó interaktív modulra
-    \item az \texttt{automata-core} kizárólag a számításokért felelős: 
+          hozzá tartozó interaktív modulra;
+    \item az \texttt{automata-core} kizárólag a számításokért felelős:
     a kapott bemenet alapján előállítja az eredmény(eke)t, amelyet adatstruktúrák
-     formájában ad vissza a felhasználói felület számára, onnan pedig a UI dolgozza fel
+     formájában ad vissza a felhasználói felület számára, onnan a UI dolgozza fel;
     \item a böngésző tárolóját egyetlen modul (\texttt{progress}) kezeli,
           a komponensek ezen keresztül érik el.
 \end{compactitem}
@@ -814,7 +807,7 @@ A következő három szakasz a~\ref{tab:arch-layers}.~táblázat
 \label{sec:content-types}
 
 A rendszerben a tananyag hierarchikus szerkezetben épül fel. A legfelső szintet a témakörök alkotják, amelyek egy adott számításelméleti témát dolgoznak fel. Minden témakörhöz metaadatok (azonosító, cím, összefoglaló, csoportosítás), elméleti tartalom és opcionálisan ellenőrző kérdések tartoznak.
-Az elméleti tartalom egységes felépítésű tartalomblokkok sorozataként jelenik meg. A különböző blokktípusok eltérő pedagógiai szerepet töltenek be: lehetnek például címsorok, bekezdések, definíciók, tételek, bizonyítások, példák vagy képletek. Ez lehetővé teszi, hogy a rendszer a különböző tartalomelemeket egységes módon kezelje, ugyanakkor azok megjelenése és feldolgozása a típusuknak megfelelően történjen.
+Az elméleti tartalom egységes felépítésű tartalomblokkok sorozataként jelenik meg. A különböző blokktípusok eltérő szerepet töltenek be: lehetnek például címsorok, bekezdések, definíciók, tételek, bizonyítások, példák vagy képletek. Ez lehetővé teszi, hogy a rendszer a különböző tartalomelemeket egységes módon kezelje, ugyanakkor azok megjelenése és feldolgozása a típusuknak megfelelően történjen.
 
 A modell támogatja a matematikai jelölések és a többnyelvű tartalmak használatát is. Minden szöveges elemhez több nyelvi változat rendelhető, így a tananyag később kiegészíthető további fordításokkal a szerkezet módosítása nélkül.
 
@@ -825,8 +818,8 @@ A tartalommodell felépítése a következő:
 \begin{figure}[H]
     \centering
     \includegraphics[width=1.0\textwidth]{images/tpoico.png}
-\caption{A megadott bemenethez tartozó eredmények}
-    \label{fig:főoldal menü1}
+    \caption{A tartalommodell felépítése}
+    \label{fig:tartalommodell-felep}
 \end{figure}
 
 
@@ -855,8 +848,8 @@ A modulok közötti függések egyirányúak. A magasabb szintű
 szolgáltatások az alacsonyabb szintű algoritmusokra épülnek, 
 például a reguláris kifejezések kezelése az automatamodulokra, 
 míg a grammatikaelemző modulok a közös nyelvtani reprezentációra 
-támaszkodnak. A tervezés során cél a körkörös függések elkerülése, 
-amely egyszerűbb karbantarthatóságot és tesztelhetőséget  cserébe.
+támaszkodnak. A tervezés során cél a körkörös függések elkerülése,
+amely egyszerűbb karbantarthatóságot és tesztelhetőséget biztosít cserébe.
 
 
 \subsubsection{Adatszerkezetek}
@@ -868,15 +861,13 @@ felülettől való független működését.
 
 \subsubsection{Lépéslisták}
 A rendszer egyik központi tervezési döntése,
- hogy az algoritmusok nem csak a végeredményt, egy számítást adjon vissza,
-  hanem a végrehajtás köztes állapotait is tárolják, majd visszaadják.
- Az egyes algoritmusok eredménye ezért lépések sorozatként feldolgozásra tovább adható.
+ hogy az algoritmusok nemcsak a végeredményt adják vissza,
+ hanem a végrehajtás köztes állapotait is tárolják és lépések sorozataként szolgáltatják.
 
-Így nem a  felhasználói felület számolja ki vagy folyamatosan az egyes köztes állapotokat, 
- hanem feladata pusztán, hogy megjelenítse az algoritmuscsomag által 
- szolgáltatott lépéseket.
-Ez a megoldás jól illeszkedik a „funkcionális mag, imperatív héj” 
-architekturális mintához!
+Így a felhasználói felület feladata pusztán annyi, hogy megjelenítse az algoritmuscsomag által
+ visszaadott lépéseket, nem kell azokat maga kiszámítania.
+Ez a megoldás jól illeszkedik a „funkcionális mag, imperatív héj”
+architekturális mintához.
 
 \subsection{A webalkalmazás szerkezete}
 A webalkalmazás egyoldalas React alkalmazásként valósul meg.
@@ -900,8 +891,8 @@ modulregiszter végzi.
  \begin{figure}[H]
     \centering
     \includegraphics[width=1.0\textwidth]{images/app.png}
-\caption{A megadott bemenethez tartozó eredmények}
-    \label{fig:főoldal menü1}
+    \caption{A webalkalmazás komponensszerkezete}
+    \label{fig:app-struktura}
 \end{figure}
 \mbox{}
 
@@ -923,25 +914,22 @@ marad.
 
 
 \subsection{Dinamikus modell}
-A rendszer működésének egyik jellemző felhasználása
- egy szimuláció valamiyen futtatása.
-  A user egy bemeneti szót ad meg mondjuk,
-   amelyet a UI továbbít az algoritmusokat futtató Worker felé.
-    A Worker végrehajtja a szükséges számításokat, 
-    majd visszaadja az eredményhez tartozó lépések sorozatát.
-
+A rendszer működésének egyik jellemző folyamata egy szimuláció futtatása.
+A felhasználó megad egy bemeneti szót, amelyet a felhasználói felület
+továbbít az algoritmusokat futtató Worker felé.
+A Worker végrehajtja a szükséges számításokat,
+majd visszaadja az eredményhez tartozó lépések sorozatát.
 
 A felület ezt a lépéssorozatot állapotként tárolja és kezeli,
- majd az egyes lépéseknek megfelelően frissíti a megjelenített 
-  éppeni állapotot.
- Tehát  megvalósul az animáció és futás léptetése anélkül, hogy 
- a felhasználói felület újraszámolná az eredményeket mindent click-re.
+majd az egyes lépéseknek megfelelően frissíti a megjelenített állapotot.
+Így megvalósul az animáció és a futás léptetése anélkül, hogy
+a felhasználói felület minden kattintásra újraszámolná az eredményeket.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1.0\textwidth]{images/szekv.png}
-\caption{A megadott bemenethez tartozó eredmények}
-    \label{fig:főoldal menü1}
+    \caption{Egy szimuláció szekvenciadiagramja}
+    \label{fig:szekv-diagram}
 \end{figure}
  \mbox{}
 
@@ -950,17 +938,17 @@ A rendszer fejlesztése iteratív módon történt, amely során az egyes kompon
 fokozatosan épültek egymásra. A fejlesztési folyamat az alap navigáció és témakörök
 szövegének kialakítása után minden komponensnél négy fő fázisra bontható: 
 \begin{enumerate} 
-    \item \textbf{Alaprendszer kialakítása} 
-    Első lépésként elkészültek az algoritmusokat és az azokokat leíró adatszerkezetek.
-     A megvalósítás böngészőkörnyezettől függetlenül, 
-    önállóan tesztelhető, megalapozva a már működési funkciók fejlesztését. 
-    \item \textbf{A algoritmusok} 
-    A következő lépésben az egyes témakörökhöz tartozó algoritmusok implementálása történt meg és minimális unit teszt írása.
+    \item \textbf{Alaprendszer kialakítása}
+    Első lépésként elkészültek az algoritmusok és az azokat leíró adatszerkezetek.
+     A megvalósítás böngészőkörnyezettől függetlenül,
+    önállóan tesztelhető, megalapozva a működő funkciók fejlesztését.
+    \item \textbf{Az algoritmusok}
+    A következő lépésben az egyes témakörökhöz tartozó algoritmusok implementálása és minimális egységtesztek írása történt meg.
      Az algoritmusok elkészülte után azok működését bemutató React alapú felületek és 
      animációk készültek, lehetővé téve a felhasználó számára az algoritmusok interaktív kipróbálását.
     \item \textbf{Tesztelés} 
     A fejlesztés teljes időtartama alatt kiemelt szerepet kapott a folyamatos tesztelés, minden komponenshez minimális unit teszt írás
-    egyből implementáció után. Később a tesztelési fázisben csak ezeket kell kiegészíteni. 
+    egyből implementáció után. Később a tesztelési fázisban csak ezeket kell kiegészíteni. 
     Az algoritmuscsomag működését automatizált egység- és integrációs tesztek ellenőrizik, 
     míg a felhasználói felület működésének validálása elsősorban kézi teszteléssel történt. 
     \item \textbf{Javítások és finomhangolás} 
@@ -998,11 +986,11 @@ A kódminőséget ESLint~10 és typescript-eslint biztosítja.
 A projekt \emph{monorepo} struktúrában épül fel, amelyet a pnpm munkaterület-kezelője
 (\emph{workspace}) fog össze.
 Az egyes csomagok egymásra
-hivatkozzanak anélkül, hogy közzé kellene tenni őket az npm-regiszterbe: a hivatkozás
-\texttt{"workspace:*"} protokollal történik. Amit a pnpm fordítási időben felold
+hivatkozhatnak anélkül, hogy közzé kellene tenni őket az npm-regiszterbe: a hivatkozás
+\texttt{"workspace:*"} protokollal történik, amelyet a pnpm fordítási időben felold
 a lokális elérési útra.
 
-A könyvtárszerkezet, a már Tervezés fejezet alatt draftolt, három csomagot tartalmazza:
+A könyvtárszerkezet a Tervezési fejezetben bemutatott három csomagot tartalmazza:
 \begin{lstlisting}
 Fotoc-helper/
   apps/
@@ -1026,7 +1014,7 @@ amelyet a React-komponensek importálnak.
 
 A fejlesztői szerver indítása az \texttt{apps/web} könyvtárban vagy a gyökérből a
 \texttt{pnpm dev} paranccsal történik, ez a Vite HMR-szervert indítja el.
-A teljes projekt buildelése \texttt{pnpm build} paranccsal töténik.
+A teljes projekt buildelése \texttt{pnpm build} paranccsal történik.
  Ez először
  TypeScript-ellenőrzést végez, majd statikus HTML/JS/CSS fájlokat állít elő az
 \texttt{apps/web/dist} könyvtárba. Az \texttt{automata-core} csomag tesztjei
@@ -1087,11 +1075,9 @@ jobs:
     \LaTeX{} formátumban megadott formulák böngészőben történő megjelenítését.
     \item \textbf{@xyflow/react 12 (React Flow)} 
      gráfok, automaták és egyéb diagramok interaktív megjelenítéséhez használt könyvtár. 
-    \item \textbf{react-router-dom 7} 
-    az alkalmazás oldalai közötti navigációért felelős könyvtár, amely lehetővé teszi az 
-    egyes témakörök közötti váltást az oldal újratöltése nélkül. 
-    \item \textbf{Vitest} 
-    a projekt automatikus tesztjeinek futtatására használt tesztkeretrendszer. 
+    \item \textbf{react-router-dom 7}
+    az alkalmazás oldalai közötti navigációért felelős könyvtár, amely lehetővé teszi az
+    egyes témakörök közötti váltást az oldal újratöltése nélkül.
 \end{itemize}
 
 \mbox{}
@@ -1104,7 +1090,7 @@ tervezési döntései alapján valósultak meg.
 Vagyis egy olyan, bővíthető struktúra, amely elkülöníti a tananyag 
 tartalmát a megjelenítésétől, és támogatja a különböző típusú oktatási elemek 
 egységes kezelését. 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{minipage}{0.85\textwidth}
 \dirtree{%
@@ -1122,7 +1108,7 @@ egységes kezelését.
 .4 cyk/.
 .4 dva/.
 .4 eldonthetetlenseg/.
-.4 és így tovább \dots .
+.4 {és így tovább \dots}.
 .4 index.ts.
 .3 types/.
 .4 content.ts.
@@ -1135,7 +1121,12 @@ egységes kezelését.
 \label{fig:content-structure}
 \end{figure}
 
-A  topics  mappa további almappái a következők:  grammatikak/ ,  kis-bar-hillel/ ,  kornyezetfuggo/ ,  logika/ ,  minimalizalas/ ,  nagy-bar-hillel/ ,  ndva/ ,  np-teljesseg/ ,  regex-automata/ ,  regularis-grammatikak/ ,  regularis-kifejezesek/ ,  turing-gepek/  és  veremautomata/ .
+A \texttt{topics} mappa további almappái:
+\texttt{grammatikak/}, \texttt{kis-bar-hillel/}, \texttt{kornyezetfuggo/},
+\texttt{logika/}, \texttt{minimalizalas/}, \texttt{nagy-bar-hillel/},
+\texttt{ndva/}, \texttt{np-teljesseg/}, \texttt{regex-automata/},
+\texttt{regularis-grammatikak/}, \texttt{regularis-kifejezesek/},
+\texttt{turing-gepek/} és \texttt{veremautomata/}.
 
 A \texttt{types} mappában találhatók a típusdefiníciók, amelyek leírják, hogy az egyes
 adatszerkezetek milyen mezőkből épülnek fel. A \texttt{topics} mappa pedig az egyes
@@ -1552,10 +1543,10 @@ minimalizálás (\texttt{minimize}), CYK-táblázat (\texttt{cyk}),
 veremautomata-futtatás (\texttt{pdaPath}) stb.\ a \texttt{core.worker.ts}
 Web~Workerben futnak, hogy ne blokkolják a felhasználói felületet.
 
-Az kommunikácíó a \texttt{useCore.ts} modulon keresztül zajlik: a \texttt{call(fn, ...args)}
+A kommunikáció a \texttt{useCore.ts} modulon keresztül zajlik: a \texttt{call(fn, ...args)}
 függvény minden híváshoz egyedi \texttt{id}-t rendel, a kérést \texttt{postMessage}-gel
 elküldi a Workernek, és egy \texttt{Promise}-t ad vissza. A Worker elvégzi a számítást,
-majd \texttt{postMessage(\{id, result\})}-tal visszajelz. A főszáll pedig feloldja a megfelelő
+majd \texttt{postMessage(\{id, result\})}-tal visszajelz. A főszál pedig feloldja a megfelelő
 \texttt{Promise}-t:
 
 \begin{lstlisting}
@@ -1618,7 +1609,7 @@ gyors: 700\,ms).
 A lejátszás automatikusan megáll, ha az index eléri az utolsó lépést.
 
 A \texttt{PlayerControls} komponens a hookból kapott \texttt{Player} objektumot
-fogyasztja, és egységes gompsort jelenít meg: \emph{elejére}, \emph{vissza},
+fogyasztja, és egységes gombsort jelenít meg: \emph{elejére}, \emph{vissza},
 \emph{lejátszás/szünet}, \emph{előre}, \emph{végére}, egy csúszka az azonnali
 ugráshoz, valamint a sebességválasztó legördülő menü.
 A billentyűzetes vezérlés (\texttt{←}/\texttt{→} és szóköz) szintén a hookban
@@ -1710,7 +1701,7 @@ teljesülnek.
 Az \texttt{automata-core} csomag fájljai témakörönként különítik el a logikát.
 A~\ref{fig:automata-core-structure}.~ábra a csomag könyvtárszerkezetét mutatja be.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{minipage}{0.85\textwidth}
 \dirtree{%
@@ -1767,77 +1758,14 @@ Minden fájl egy-egy jól lehatárolt felelősségi kört fed le:
     re-exportálása.
 \end{itemize}
 
-\subsection{Az \texttt{automata-core} csomag felépítése}
-
-Az \texttt{automata-core} csomag számos algoritmust és függvényt tartalmaz a különböző 
+Az \texttt{automata-core} csomag számos algoritmust és függvényt tartalmaz a különböző
 számításelméleti témakörök támogatására.
-Az összes megvalósítás részletes ismertetése azonban sajnos túlmutatna a szakdolgozat
- keretein, és talán fölöslegesen növelné annak terjedelmét. 
- Plusz több algoritmus hasonló felépítésű vagy azonos tervezési elveket követ, 
+Az összes megvalósítás részletes ismertetése túlmutatna a szakdolgozat keretein,
+ és több algoritmus hasonló felépítésű vagy azonos tervezési elveket követ,
  ezért azok külön-külön történő bemutatása jelentős ismétlésekhez vezetne.
-A következő alszakaszok, a rendszer működése szempontjából legfontosabb
+A következő alszakaszok a rendszer működése szempontjából legfontosabb
  és legösszetettebb algoritmusokat mutatják be, amelyek jól reprezentálják a
- csomagban alkalmazott megoldásokat, a teljesség ígénye nélkül.
-
-A~\ref{fig:automata-core-structure}.~ábra a csomag könyvtárszerkezetét mutatja be.
-
-\begin{figure}[htbp]
-\centering
-\begin{minipage}{0.85\textwidth}
-\dirtree{%
-.1 packages/.
-.2 automata-core/.
-.3 src/.
-.4 dfa.ts.
-.4 nfa.ts.
-.4 minimize.ts.
-.4 grammer.ts.
-.4 chomsky.ts.
-.4 normalform3.ts.
-.4 cyk.ts.
-.4 verem.ts.
-.4 turing.ts.
-.4 language.ts.
-.4 logic.ts.
-.4 words.ts.
-.4 index.ts.
-}
-\end{minipage}
-\caption{Az \texttt{automata-core} csomag felépítése}
-\label{fig:automata-core-structure}
-\end{figure}
-
-Minden fájl egy-egy jól lehatárolt felelősségi kört fed le:
-
-\begin{itemize}
-  \item \texttt{dfa.ts} — a determinisztikus véges automata típusa és
-    a \texttt{runDfa} szimuláció;
-  \item \texttt{nfa.ts} — a nemdet\-er\-minis\-ztikus véges automata,
-    $\varepsilon$-zárat és szimulációt beleértve;
-  \item \texttt{minimize.ts} — DVA minimalizálása Myhill–Nerode-ekvivalencia
-    alapján, elérhetetlen állapotok eltávolításával;
-  \item \texttt{grammer.ts} — a grammatika közös típusa és levezetési lépések
-    alkalmazása;
-  \item \texttt{chomsky.ts} — Chomsky-féle hierarchia besorolása
-    (0–3. típus), szabályok ellenőrzése;
-  \item \texttt{normalform3.ts} — CF-grammatika 3-as normálformára hozása
-    lépésenkénti kimenettel;
-  \item \texttt{cyk.ts} — Cocke–Younger–Kasami-algoritmus, CNF-előfeltétel
-    ellenőrzéssel;
-  \item \texttt{verem.ts} — veremautomata-szimulátor, determinizmus-ellenőrzés
-    és elfogadó út keresése;
-  \item \texttt{turing.ts} — Turing-gép konfigurációkezelése és lépésenkénti
-    futtatása;
-  \item \texttt{language.ts} — reguláris kifejezés elemzője, NFA-vá
-    alakítása és ellenpéldakereső motor;
-  \item \texttt{logic.ts} — ítéletlogikai formulák kiértékelése, igazságtáblázat
-    és DNF/KNF generálás;
-  \item \texttt{words.ts} — szóművelet-segédfüggvények (fordított, konkatenáció,
-    hatvány, prefixek, szuffixek);
-  \item \texttt{index.ts} — egyetlen belépési pont, minden nyilvános szimbólum
-    re-exportálása.
-\end{itemize}
-
+ csomagban alkalmazott megoldásokat, a teljesség igénye nélkül.
 
 \subsubsection{DVA-szimuláció}
 A reguláris nyelvek témakör egyik interaktív modulja egy determinisztikus véges automata 

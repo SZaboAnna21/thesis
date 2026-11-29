@@ -29,7 +29,7 @@
   \node[uc] (vissz) at (11.8,2.4) {Visszajelzés\\megtekintése};
   \node[uc] (ment)  at (11.8,-0.2) {Haladás és beállítások\\mentése};
 
-  \foreach \u in {tema, elm, viz, fel, kviz, nyelv}
+  \foreach \u in {tema, elm, viz, fel, kviz}
     \draw[black!70] (actor) -- (\u.west);
 
   \draw[rel] (tema) -- node[lbl, right=2pt] {«precedes»} (elm);
@@ -39,6 +39,5 @@
   \draw[rel] (kviz) -- node[lbl, sloped] {«include»} (vissz);
   \draw[rel] (hiba) -- node[lbl, right] {«extend»} (bem);
   \draw[rel] (kviz) -- node[lbl, sloped] {«invokes»} (ment);
-  \draw[rel] (nyelv) -- node[lbl, sloped] {«invokes»} (ment);
   \draw[rel] (tema.east) -- node[lbl, pos=0.5] {«invokes»} (14.2,10.0) -- (14.2,-0.2) -- (ment.east);
 \end{tikzpicture}

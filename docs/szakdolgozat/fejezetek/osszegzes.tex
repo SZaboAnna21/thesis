@@ -1,11 +1,82 @@
-\chapter{Összegzés}
-\label{ch:sum}
-\mbox{}
+
 
 % Kb. 1 oldal: a probléma röviden, mit és hogyan csináltam, mire jutottam.
+\chapter{Összegzés}
+\label{ch:sum}
 
-\chapter{Továbbfejlesztési lehetőségek}
-\label{ch:future}
-\mbox{}
+A szakdolgozat célja egy interaktív, webalapú oktatási alkalmazás tervezése
+és fejlesztése volt, amely a Számításelmélet alapjai I--II. tárgy tanulását
+segíti. A projekt ötlete személyes tapasztalatból indult, hogy a formális nyelvek, automaták, 
+nyelvtanok vagy éppen a Turing-gépek működése elsőre gyakran nehezen elképzelhető csupán
+ jegyzetek és magyarázat után.
+  Sok hallgató számára ezek a fogalmak egészen addig misztikusnak tűnnek, amíg nem látják őket működés közben.
+
+A fejlesztés során különös hangsúlyt kapott, hogy az alkalmazás egyszerre legyen oktatási segédanyag és gyakorlófelület. A különböző automaták, nyelvtanok és algoritmusok működése lépésről lépésre követhető, így azok a folyamatok is láthatóvá válnak, amelyek egy hagyományos jegyzetben gyakran csak néhány sorban szerepelnek.
+
+A munka eredményeként létrejött egy olyan rendszer, amely egy helyen egyesíti az elméleti összefoglalókat,
+a vizuális szemléltetést és az interaktív gyakorlást.
+A rendszer összesen 21 témakört, tíz interaktív szimulációt és hat kvízt tartalmaz,
+az algoritmusok helyességét 12 egységteszt-fájlban elhelyezett automatizált tesztek igazolják,
+amelyek GitHub Actions alatt minden feltöltés után automatikusan lefutnak. Remélhetőleg a jövőben más hallgatóknak is segít abban, 
+hogy a számításelmélet kevésbé tűnjön félelmetesnek, és talán még azt is bebizonyítsa, hogy a formális nyelvek, 
+automaták és Turing-gépek világa valójában kifejezetten érdekes tud lenni.
+
+A fejlesztés során többször is bebizonyosodott, hogy egy algoritmust akkor ért meg igazán az ember, amikor 
+megpróbálja azt mások számára is szemléletesen bemutatni. A projekt nemcsak egy oktatási alkalmazás létrehozását 
+jelentette, hanem számomra is lehetőséget adott a témakörök mélyebb megértésére.
 
 % Kb. 1 oldal: Turing-gép modul, logika modul (igazságtáblák), veremautomata-szimulátor, további témakörök, grafikus automataszerkesztő.
+\chapter{Továbbfejlesztési lehetőségek}
+\label{ch:future}
+
+Az elkészült rendszer önálló, működőképes állapotban van, de szerencsére
+az architektúra moduláris felépítése számos irányban teszi lehetővé
+a bővítést.
+
+\paragraph{Angol nyelvű felület.}
+A jelenlegi rendszer kizárólag magyar nyelvű. Az alkalmazás
+internacionalizálása (i18n) lehetővé tenné, hogy a tartalom
+angolul is elérhetővé váljon, szélesebb hallgatói kör számára.
+A React ökoszisztémában erre kész, jól karbantartott könyvtárak
+(pl.\ \texttt{react-i18next}) állnak rendelkezésre, a fő munkát
+a tananyagszövegek és a felületi feliratok lefordítása jelentené már csak.
+
+
+\paragraph{A Számításelmélet alapjai II. teljesebb feldolgozása.}
+A jelenlegi változatban a második félév öt témaköre szerepel,
+közülük háromhoz csak kvíz tartozik. Az interaktív modulok
+körét itt jobban ki lehetne terjeszteni: például a bonyolultsági
+osztályokat szemléltető vizualizáció vagy a döntési problémák
+visszavezetéseinek grafikus bemutatása komoly segítség lenne
+a vizsgára készülőknek. Esetleg újabb témakörök.
+
+\paragraph{Szerveroldali architektúra és felhasználókezelés.}
+A jelenlegi rendszerben a haladás csak az adott böngészőben
+marad meg. Egy szerveroldali komponens (pl.\ Node.js/Express
+vagy Python/FastAPI backend, és hozzá egy kisméretű adatbázis)
+bevezetésével a haladás eszközök között is szinkronizálható lenne,
+és lehetővé válna a regisztrációs, bejelentkezési funkció is.
+Ennek köszönhetően a tanár is nyomon követhetné, hogy az egyes
+hallgatók hol tartanak, és hogyan teljesítenek a kvízeken.
+
+\paragraph{Grafikus automataszerkesztő.}
+A szimulátorokban jelenleg az automaták előre betöltött példákból
+vagy szöveges szabálymegadásból épülnek fel. Egy vizuális
+szerkesztő, ahol a felhasználó egérrel helyez el állapotokat
+és rajzol átmeneteket, közelebb állna a papíros munkához, és
+lehetővé tenné, hogy a hallgató saját automatáját azonnal
+futtatni tudja.
+
+\paragraph{Feladatgenerátor és véletlenszerű gyakorlás.}
+A kvízek jelenleg rögzített kérdéseket tartalmaznak. Egy
+automatikus feladatgenerátor korlátlan mennyiségű, egyedi
+gyakorlófeladatot tudna gyártani, és különösen hasznos lenne
+a ZH-ra való felkészülésben.
+
+Az ismertetett fejlesztési lehetőségek mutatják, hogy a rendszer nem csupán egy egyszeri projektként, 
+hanem egy hosszabb távon is bővíthető oktatási platform alapjaként is felfogható.
+ A moduláris architektúra lehetővé teszi új témakörök, szimulációk és szolgáltatások fokozatos integrálását
+  anélkül, hogy a meglévő komponenseket jelentősen át kellene alakítani. 
+  
+  Ennek köszönhetően a jövőben az alkalmazás még teljesebb támogatást nyújthat a számításelmélet tanulásához 
+  és gyakorlásához.

@@ -60,7 +60,7 @@ eredményt mutatna a hallgatónak.
 Az egységtesztek  az \texttt{automata-core} csomag minden
 függvényét elszigetelten, az összes többi modultól függetlenül
 ellenőrizik. A tesztek a Node.js beépített \texttt{node:test}
-keretrendszerével valósultak meg.
+keretrendszerével valósultak meg~\cite{nodejs-test}.
 Külső könyvtár nélkül az elvárt értékek
 összehasonlítására a \texttt{node:assert/strict} modul szolgált.
  Az összes automatikus teszt a következő paranccsal futtatható: 
@@ -393,7 +393,7 @@ Ez a teszt azért fontos, mert a \texttt{cykDerivation} közvetlenül a \texttt{
 \begin{figure}[H] 
     \centering 
     \makebox[\textwidth][c]{% 
-    \includegraphics[width=1.3\textwidth]{images/image.png} } 
+    \includegraphics[width=1.0\textwidth]{images/image.png} } 
     \caption{A CYK és a levezetés-visszakövető modul közötti integráció.} 
     \label{fig:cyk_derivation} 
 \end{figure}
@@ -416,7 +416,7 @@ Ez a teszt azért fontos, mert a \texttt{cykDerivation} közvetlenül a \texttt{
   }
 \end{lstlisting}
 
-\subsection{E2E tesztek user interface}
+\subsection{E2E tesztek -- felhasználói felület}
 Az integrációs tesztek igazolták, 
 hogy az egyes komponensek és algoritmusok együttműködése helyes. 
 Ennek kiegészítéseként végponttól végpontig (end-to-end, E2E) tesztek manuálisan futtatásra került sor a React-alapú felhasználói felületen keresztül.
@@ -424,7 +424,7 @@ Ennek kiegészítéseként végponttól végpontig (end-to-end, E2E) tesztek man
 Ezek a tesztek a rendszer használatát a felhasználó szemszögéből vizsgálták, és azt ellenőrizték, 
 hogy a különböző funkciók a teljes alkalmazásban
 elvárásnak megfelelően működnek.
-Az E2E tesztelés a bevezetőben felvázolt user story-kra fókuszál, a tananyagok közötti navigációra, 
+Az E2E tesztelés a bevezetőben felvázolt felhasználói történetekre fókuszál, a tananyagok közötti navigációra, 
 a vizualizációk használatára, a kvízek kitöltésére,
  valamint az állapotmegőrzési funkciókra. 
 A tesztek során a bemenetektől a felhasználó számára megjelenő eredményekig a teljes folyamat ellenőrzésre került.
@@ -447,10 +447,9 @@ jelenik meg hiba.
     E2E-4 Vizualizáció futtatása & A felhasználó elindít egy algoritmus-vizualizációt és végrehajt néhány léptetést előre és vissza is. & Az állapotok helyesen frissülnek minden lépés után. & Sikeres \\ \hline 
     E2E-5 Egyéni bemenet használata & A felhasználó lecseréli a példabemenetet saját adatokra. & A vizualizáció az új bemenet alapján fut le. & Sikeres \\ \hline 
     E2E-6 Hibás bemenet kezelése & A felhasználó szándékosan hibás formátumú bemenetet ad meg. & A rendszer hibaüzenetet jelenít meg összeomlás nélkül. & Sikeres \\ \hline 
-    E2E-7 Nyelvváltás & A felhasználó nyelvet vált az alkalmazásban. & A felület elemei a kiválasztott nyelven jelennek meg. & Sikeres \\ \hline 
-    E2E-8 Sötét mód perzisztencia & A felhasználó bekapcsolja a sötét módot és újratölti az oldalt. & A téma beállítása megmarad újratöltés után is. & Sikeres \\ \hline 
-    E2E-9 Megjegyzett adatok & Az felületen több különböző témakört látogat meg, kvíz válaszokat ad meg, sötet módon állit. Oldalt frissít & A korábbi adatok (kvíz válasz, haladás, sötétmód) nem vesztek el. & Sikeres \\ \hline 
-    E2E-10 Privát böngészési munkamenet & A felület inkognitó ablakban kerül megnyitásra. & A korábbi haladási adatok nem érhetők el. & Sikeres \\ \hline 
+    E2E-7 Sötét mód perzisztencia & A felhasználó bekapcsolja a sötét módot és újratölti az oldalt. & A téma beállítása megmarad újratöltés után is. & Sikeres \\ \hline 
+    E2E-8 Megjegyzett adatok & Az felületen több különböző témakört látogat meg, kvíz válaszokat ad meg, sötet módon állit. Oldalt frissít & A korábbi adatok (kvíz válasz, haladás, sötétmód) nem vesztek el. & Sikeres \\ \hline 
+    E2E-9 Privát böngészési munkamenet & A felület inkognitó ablakban kerül megnyitásra. & A korábbi haladási adatok nem érhetők el. & Sikeres \\ \hline 
 
 \end{tabularx} \caption{Manuális end-to-end tesztek} \label{tab:e2e-tests} \end{table}
 
