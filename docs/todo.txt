@@ -190,4 +190,8 @@ Tetszőleges automata grafikus szerkesztése: ha a React Flow csak megjelenít, 
 
 
 
-grammatika hasonlo mint az automata szebb ui    
+
+
+2 turing logika eldonthetoseg np tlejseeg quiz/ ticher np teljesseg np eldonthetlenseg, szamossag
+
+3.3.3. Architektœra Az

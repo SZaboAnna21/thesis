@@ -14,12 +14,6 @@ import { FormulaLab } from "../components/FormulaLab";
 import { TuringLab } from "../components/TuringLab";
 
 export const modules: Record<string, () => ReactNode> = {
-  "dfa-simulator": () => (
-    <DfaSimulator
-      initialWord="abba"
-      description={<>Adj meg egy szót, és kövesd lépésről lépésre, ahogy az automata feldolgozza. Ez az automata páratlan hosszú szavakat ismer fel az <span className="font-mono">{"{a, b}"}</span> ábécé felett!</>}
-    />
-  ),
   "grammar-derivation": () => <GrammarModule initial={anbnGrammar} />,
   "cf-derivation": () => <GrammarModule initial={equalAbGrammar} />,
   "cs-derivation": () => <GrammarModule initial={anbncnGrammar} />,
@@ -33,4 +27,5 @@ export const modules: Record<string, () => ReactNode> = {
   "minimizer": () => <MinimizerLab />,
   "logic-lab": () => <FormulaLab />,
   "tm-simulator": () => <TuringLab />,
+  "dfa-simulator": () => (<DfaSimulator initialWord="abba" description={<>Adj meg egy szót, és kövesd lépésről lépésre, ahogy az automata feldolgozza. Ez az automata páratlan hosszú szavakat ismer fel az <span className="font-mono">{"{a, b}"}</span> ábécé felett!</>}/>),
 };

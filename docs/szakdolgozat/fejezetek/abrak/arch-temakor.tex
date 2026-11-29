@@ -16,7 +16,7 @@
   \node[cmp] (theory) at (0,3)    {\texttt{TheoryRenderer}\\{\scriptsize + \texttt{MathText} (KaTeX)}};
   \node[cmp] (reg)    at (5,3)    {\texttt{modules[meta.module]}\\{\scriptsize modulregiszter}};
   \node[cmp] (quiz)   at (10,3)   {\texttt{QuizView}};
-  \node[cmp] (prog)   at (15,3)   {\texttt{markTopicVisited}\\{\scriptsize \texttt{progress}}};
+  \node[cmp] (prog)   at (15,3)   {\texttt{progress}\\{\scriptsize meglátogatott + kvíz}};
 
   \node[ext] (core)   at (-0.5,0.3)  {pl.\ \texttt{runDfa}\\{\scriptsize @fotoc/automata-core}};
   \node[cmp] (sim)    at (5,0.3)  {pl.\ \texttt{DfaSimulator}\\{\scriptsize\texttt{usePlayer}, \texttt{PlayerControls}}};
@@ -28,8 +28,9 @@
   \draw[call] (page) -- node[lbl, pos=0.5] {\texttt{meta.module}} (reg.north);
   \draw[call] (page) -- node[lbl, pos=0.5] {\texttt{quiz}} (quiz.north);
   \draw[call] (page) -- node[lbl, pos=0.45] {megnyitás} (prog.north);
+  \draw[call] (quiz) -- node[lbl, above=2pt] {kvíz állapot} (prog);
   \draw[call] (reg) -- node[lbl, right] {létrehozza} (sim);
   \draw[call] ([yshift=5pt]sim.west) -- node[lbl, above=1pt] {bemenet} ([yshift=5pt]core.east);
   \draw[call] ([yshift=-5pt]core.east) -- node[lbl, below=1pt] {lépések} ([yshift=-5pt]sim.west);
-  \draw[call] (prog) -- node[lbl, right] {írás} (ls);
+  \draw[call] (prog) -- node[lbl, right] {olvasás/írás} (ls);
 \end{tikzpicture}
