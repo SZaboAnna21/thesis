@@ -116,7 +116,7 @@ megvalósuló rendszernek.
             mobilalkalmazás nem készül.  & A rendszer böngészőalapú webalkalmazásként készül, így külön telepítés nélkül több platformon is használható. A natív mobilalkalmazás fejlesztése jelentős többletmunkát jelentene a szakdolgozat kereteihez képest.\\ \hline
             Valós idejű együttműködés &
             A rendszer nem támogatja több felhasználó egyidejű munkáját
-            vagy a közös szerkesztést. & A rendszer elsődlegesen önálló tanulás támogatására készült. A többfelhasználós szinkronizációs platform kialalkítása, egy másik alapötlet és nem ez \\
+            vagy a közös szerkesztést. & A rendszer elsődlegesen önálló tanulás támogatására készült. A többfelhasználós szinkronizációs platform kialakítása teljesen más jellegű problémát jelent, és meghaladja a szakdolgozat kereteit. \\
             \hline
       \end{tabularx}
       \caption{A rendszer hatókörén kívül eső funkciók}
@@ -570,7 +570,7 @@ miközben támogatja a projekt hosszú távú karbantarthatóságát és bővít
 
 %----------------------------------------------------------------------
 \subsubsection{Adattárolás}
-Figyelembe véve a tárolandó adatokat, egyértemlű, hogy központi adatbázis használata nem 
+Figyelembe véve a tárolandó adatokat, egyértelmű, hogy központi adatbázis használata nem 
 indokolt, mivel nincs szükség sem több eszköz közötti szinkronizációra, 
 sem futásidejű tananyagszerkesztésre.
  A kliensoldali tárolási lehetőségek közül a \emph{sessionStorage} nem biztosít tartós 
@@ -1031,7 +1031,7 @@ Az első lépés, a (\emph{build job}) telepíti a függőségeket, lefuttatja a
 az alkalmazás produkciós változatát.
 
 A második lépés (\emph{deploy job}) a
-buildelt statikus tartalmat GitHub Pages-re teszi közzé. Az update-elt verzió elérhető a felhasználó számára is.
+buildelt statikus tartalmat GitHub Pages-re teszi közzé. A frissített verzió elérhető a felhasználó számára is.
 
 A workflow lényegi részlete:
 \begin{lstlisting}
@@ -1738,7 +1738,7 @@ Minden fájl egy-egy jól lehatárolt felelősségi kört fed le:
     és elfogadó út keresése;
   \item \texttt{turing.ts} — Turing-gép konfigurációkezelése és lépésenkénti
     futtatása;
-  \item \texttt{language.ts} — reguláris kifejezés elemzője, NFA-vá
+  \item \texttt{language.ts} — reguláris kifejezés elemzője, NDVA-vá
     alakítása~\cite{thompson-regex} és ellenpéldakereső motor;
   \item \texttt{logic.ts} — ítéletlogikai formulák kiértékelése, igazságtáblázat
     és DNF/KNF generálás;

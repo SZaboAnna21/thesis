@@ -161,7 +161,7 @@ A kvízek elsősorban a szimulációval nehezebben szemléltethető, elméletibb
 . Minden témakör legalább egy kiegészítő elemet tartalmaz, amely vagy interaktív szimuláció, vagy kvíz formájában jelenik meg.
 
 
-A \ref{tab:temakorok}. táblázat összefoglalja az egyes témakörökhöz tartozó interaktív modulokat és kvízeket.
+A \ref{tab:temakorok2}. táblázat összefoglalja az egyes témakörökhöz tartozó interaktív modulokat és kvízeket.
 \begin{table}[H]
 \centering
 \small
@@ -178,7 +178,7 @@ Chomsky-hierarchia                        & Chomsky-osztályozó    & ---       
 Lineáris grammatikák és a 3-as normálforma & 3-as normálforma      & ---         \\
 Reguláris kifejezések                     & Regex ellenőrző       & ---         \\
 Determinisztikus véges automata           & DVA szimulátor        & ---         \\
-Nemdeterminisztikus véges automata        & NVDA labor            & ---         \\
+Nemdeterminisztikus véges automata        & NDVA labor            & ---         \\
 Minimális automata és Myhill--Nerode tétel & Minimalizáló          & ---         \\
 Reguláris kifejezések és automaták        & ---                   & \checkmark  \\
 Kis Bar-Hillel lemma                      & ---                   & \checkmark  \\
@@ -206,7 +206,7 @@ NP-teljesség                              & ---                   & \checkmark 
 \subsection{Haladáskövetés és megjelenés} 
 Az alkalmazás automatikusan nyomon követi, 
 hogy a felhasználó melyik témaköröket nyitotta már meg. 
-Egy témakör első megnyitását követően a navigációs menüben egy pipa jelenik meg az adott oldal mellett a lenyíló meüben.
+Egy témakör első megnyitását követően a navigációs menüben egy pipa jelenik meg az adott oldal mellett a lenyíló menüben.
  A menü alján található számláló megmutatja, hogy az adott témakörcsoportból hány oldal került már megnyitásra.
   Ez segítséget nyújt a tananyag feldolgozásának követésében. 
   A fejléc jobb oldalán található nap/hold ikon, ennek segítségével a felhasználó bármikor válthat a világos és a sötét megjelenési mód között.
@@ -261,7 +261,7 @@ Mindkét szó és a kitevő input szövegmezőkben adható meg az eredmény a \e
 A grammatikai levezetés modul a generatív grammatikák és a Redukált grammatika és Chomsky-normálforma témakörök
  gyakorlását segíti. A felhasználó saját nyelvtant adhat meg.
 Ennek szerkesztése során megadhatók a szabályok, a terminális és nemterminális szimbólumok halmaza, valamint a kezdőszimbólum. 
-A szabályokat \texttt{A -> x} formában kell megadni, a \texttt{->} baloldalán a kiinduló szímbolum, jobb oldalán pedig az a szimbólumsorozat szerepel, amelyre az adott nemterminális átírható. 
+A szabályokat \texttt{A -> x} formában kell megadni, a \texttt{->} baloldalán a kiinduló szimbólum, jobb oldalán pedig az a szimbólumsorozat szerepel, amelyre az adott nemterminális átírható. 
 A levezetés során a felhasználó kiválaszt egy alkalmazható szabályt, 
 majd megadja, hogy az aktuális szó melyik előfordulására szeretné alkalmazni.
  Az aktuális szó minden lépés után frissül. A 
@@ -272,7 +272,7 @@ a modul jelzi, hogy a levezetés befejeződött.
 A \emph{Vissza} gombbal az utolsó lépés visszavonható, az \emph{Újrakezdés} gombbal pedig a levezetés a kezdőszimbólumtól indítható újra.
  \begin{figure}[H] \centering 
   \includegraphics[width=1.0\textwidth]{images/userdoksi_grammatika.png} 
-  \caption{Grammatika module}
+  \caption{Grammatika modul}
   \label{fig:grammatika_modul}
 \end{figure}
 
@@ -313,7 +313,7 @@ Végeredményként a modul kiírja a grammatika típusát (pl. $\mathcal{G}_2$).
 \begin{figure}[H]
     \centering
     \includegraphics[width=1.0\textwidth]{images/chomsky.png}
-\caption{Chomsky module a példabemenetre}
+\caption{Chomsky modul a példabemenetre}
     \label{fig:chomsky_modul}
 \end{figure}
 
@@ -337,13 +337,13 @@ A lejátszást a vezérlőgombokkal (elejére, vissza, lejátszás/megállítás
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{images/normal3kezdo.png}
-\caption{3-as normálformára hozó module}
+\caption{3-as normálformára hozó modul}
     \label{fig:normal3_kezdo}
 \end{figure}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{images/normal3form2.png}
-\caption{3-as normálformárahozó module működés közben}
+\caption{3-as normálformára hozó modul működés közben}
     \label{fig:normal3_mukodes}
 \end{figure}
 
@@ -416,7 +416,7 @@ A folyamat végén összefoglaló jelenik meg az elkészült DVA állapotainak s
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{images/nemdeter.png}
-\caption{determinizáló module}
+\caption{determinizáló modul}
     \label{fig:ndva_determinizalo}
 \end{figure}
 
@@ -424,7 +424,7 @@ A folyamat végén összefoglaló jelenik meg az elkészült DVA állapotainak s
 
 \subsection{Minimalizáló}
 
-A DFA-minimalizáló modul egy determinisztikus véges automata minimalizálásának folyamatát mutatja be lépésről lépésre. A modul egy előre betöltött automatával indul, amelynek átalakítását a felhasználó animált formában nézheti végig.
+A DVA-minimalizáló modul egy determinisztikus véges automata minimalizálásának folyamatát mutatja be lépésről lépésre. A modul egy előre betöltött automatával indul, amelynek átalakítását a felhasználó animált formában nézheti végig.
 A levezetés lépései között a vezérlőgombokkal lehet navigálni.
  Lehetséges egyesével előre, hátra haladni, közvetlenül az első vagy utolsó lépésre ugrani,
   illetve a folyamat automatikus lejátszását elindítani. Az animáció sebessége pedig három fokozatban állítható.
@@ -442,13 +442,13 @@ amely az ekvivalenciaosztályokból létrehozott új állapotokat tartalmazza.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{images/mini.png}
-\caption{DFA-minimalizáló modul működés közben}
+\caption{DVA-minimalizáló modul működés közben}
     \label{fig:dfa_mini_muk}
 \end{figure}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{images/minimegoldas.png}
-\caption{DFA-minimalizáló modul eredménye}
+\caption{DVA-minimalizáló modul eredménye}
     \label{fig:dfa_mini_eredmeny}
 \end{figure}
 
@@ -473,7 +473,7 @@ egy vágásra víve az egeret látszik a hozzá tartozó két cella.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{images/cykmuk.png}
-\caption{CYK-vizualizátor module}
+\caption{CYK-vizualizátor modul}
     \label{fig:cyk_muk}
 \end{figure}
 \begin{figure}[H]
@@ -484,7 +484,7 @@ egy vágásra víve az egeret látszik a hozzá tartozó két cella.
 \end{figure}
 \subsection{Veremautomata labor}
 
-A modul egy konfigurálható veremautomatának szimulációját mutatja be, egy bementeti szóra futtatva
+A modul egy konfigurálható veremautomatának szimulációját mutatja be, egy bemeneti szóra futtatva
 lépésenkénti animációval.
 
 \textbf{Bal oldali konfigurációs panel:}
