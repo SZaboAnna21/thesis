@@ -5,9 +5,11 @@
   "main": "index.js",
   "private": true,
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "dev": "next dev"
-  },
+  "dev": "pnpm --filter web dev",
+  "build": "pnpm --filter web build",
+  "test": "pnpm --filter @fotoc/automata-core test",
+  "typecheck": "tsc --noEmit"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
