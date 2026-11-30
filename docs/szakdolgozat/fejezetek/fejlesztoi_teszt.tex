@@ -20,7 +20,7 @@ a tesztelés az algoritmusokra, a modulok együttműködésére és a felhaszná
 
 
 A tesztelési stratégia több szintből áll.
-Az egységtesztek az egyes algoritmusok helyességét, az integrációs tesztek a modulok együttműködését,
+Az egységtesztek az egyes algoritmusok helyességét, az integrációs tesztek~\cite{ibm-integration-testing} a modulok együttműködését,
 míg a végponttól végpontig (E2E) tesztek a teljes felhasználói folyamatok működését vizsgálják.
 A stratégia a tesztelési piramis elvét követi, ezért a tesztek többségét egységtesztek alkotják, 
 amelyeket kisebb számú integrációs és E2E teszt egészít ki.
@@ -69,7 +69,7 @@ Külső könyvtár nélkül az elvárt értékek
 \end{verbatim}
 
 \subsubsection*{Lefedettség}
-A 12 darab unit teszt a \path{packages/automata-core/test/} mappában találhatók
+A 12 darab unit teszt file (215 teszteset) a \path{packages/automata-core/test/} mappában találhatók
 és a csomag összes nyilvánosan exportált
 függvényét lefedik. A tesztesetek kiválasztásakor a szemantikailag
 érdekes esetekre, köztük az előadáson bemutatott néhány

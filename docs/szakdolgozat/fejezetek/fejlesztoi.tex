@@ -10,10 +10,10 @@ A rendszer fejlesztésének első lépése a követelmények meghatározása, do
 valamint azokat a korlátokat és feltételeket, amelyek a fejlesztést befolyásolják.
 
    
-A fejezet a specifikáció és követelménymenedzsment során alkalmazott
-lépéseket követi. Ennek megfelelően először a rendszer megvalósíthatóságát
-  vizsgálom, majd a követelmények feltárását és elemzését végzem el. 
-Ezután bemutatom a funkcionális és nem funkcionális követelményeket, 
+A fejezet a szoftverkövetelményes tervezés általánosan elfogadott lépéseit
+követi~\cite{sommerville}. Ennek megfelelően először a rendszer megvalósíthatóságát
+  vizsgálom, majd a követelmények feltárását és elemzését végzem el.
+Ezután bemutatom a funkcionális és nem funkcionális követelményeket,
 ismertetem a rendszer alap modelljeit, végül pedig felvázolom azokat a feltételeket, amelyeket,
 ha a rendszer teljesít, akkor elfogadható.
 
@@ -580,8 +580,8 @@ sem futásidejű tananyagszerkesztésre.
 %----------------------------------------------------------------------
 \subsubsection{Üzemeltetés és telepítés}
 
-Ingyenes csomagot többek között a \emph{GitHub Pages}, a
-\emph{Vercel}, a \emph{Netlify} és a \emph{Render} kínál. 
+Ingyenes csomagot többek között a \emph{GitHub Pages}~\cite{githubpages}, a
+\emph{Vercel}, a \emph{Netlify} és a \emph{Render} kínál.
  Mindegyik ad HTTPS-t és
 Git-integrációt. A Vercel és a Render szerveroldali kódot is tud
 futtatni. A GitHub Pages előnye, hogy
@@ -593,7 +593,7 @@ aloldalai (például \texttt{/topics/dfa}) 404-es hibát adnának.
 A telepítés lehet kézi, vagy automatizált, CI/CD folyamattal. Automatizált
 folyamatnál minden feltöltés a verziókezelt forrásból, tiszta
 környezetben, mindig ugyanazokkal a lépésekkel készül. A GitHub
-Pages mellé természetesen adódik a \emph{GitHub Actions}.
+Pages mellé természetesen adódik a \emph{GitHub Actions}~\cite{githubactions}.
 
 
 %======================================================================
@@ -687,7 +687,7 @@ A következőkben mélyebbre megyünk és a rendszer logikai felépítését ism
 Bemutatom, hogy milyen főbb egységekből épül fel a rendszer, milyen felelősségi 
 körökkel rendelkeznek ezek az egységek, valamint hogyan kapcsolódnak egymáshoz. 
 Ez a szakasz a rendszer logikai felépítését ismerteti részletesebben,
-és a C4-modell első két szintjét mutatja be: először a rendszert a környezetében (rendszerkörnyezet),
+és a C4-modell~\cite{c4model} első két szintjét mutatja be: először a rendszert a környezetében (rendszerkörnyezet),
 majd a fő építőelemeit (csomagok és rétegek). A harmadik és negyedik szint,
 vagyis a komponensek felépítése és a konkrét kódok, függvények
 az Implementáció fejezetben kapnak helyet (\ref{sec:impl-web}.~szakasz).
@@ -786,7 +786,7 @@ A felépítésben néhány ismert tervezési minta jelenik meg. Ezeket nem
         Regiszter (registry) & modulregiszter, témakörlista &
             A tananyag szöveges azonosítóval hivatkozik a modulra, így a
             tartalomcsomagnak nem kell ismernie a megjelenítési réteget. \\ \hline
-        Funkcionális mag, imperatív héj & algoritmikus és megjelenítési réteg &
+        Funkcionális mag, imperatív héj~\cite{functional-core} & algoritmikus és megjelenítési réteg &
             Az állapot és a mellékhatások a megjelenítési rétegben vannak, az
             algoritmusok tiszta függvények, ezért determinisztikusan tesztelhetők. \\ \hline
         Előre kiszámított végrehajtási napló & algoritmikus réteg és lejátszókomponens &
@@ -903,11 +903,11 @@ azokat az adatokat viszont, amelyeket több komponensnek egyszerre kell látnia
 (megtekintett témakörök, kvízeredmények), egy központi haladáskezelő modul tartja nyilván.
 
 A felhasználó előrehaladása és kvízeredményei a böngésző helyi tárhelyén
-maradnak meg. Amikor ezek az adatok megváltoznak, a felület automatikusan
+(\texttt{localStorage}~\cite{mdn-localstorage}) maradnak meg. Amikor ezek az adatok megváltoznak, a felület automatikusan
 frissül, így a haladásjelző és a kapcsolódó elemek mindig az aktuális
 állapotot mutatják. Az adatok az oldal újratöltése után is megmaradnak.
 
-A számításigényes algoritmusok végrehajtása háttérszálon történik. Ez
+A számításigényes algoritmusok végrehajtása háttérszálon (Web Worker~\cite{mdn-webworker}) történik. Ez
 lehetővé teszi, hogy az algoritmusok futtatása ne blokkolja a felhasználói
 felületet, így az alkalmazás nagyobb bemenetek esetén is folyamatosan reagáló
 marad.
@@ -971,17 +971,17 @@ folyamat dokumentálását.
 
 Az alkalmazás fejlesztésének alapjai:
 \begin{itemize}
-    \item Node.js~24,
-    \item pnpm~12.6 csomagkezelő
-    \item Vite~8.3 bundler
-    \item TypeScript~6.0 fordító
+    \item Node.js~24~\cite{nodejs},
+    \item pnpm~12.6 csomagkezelő~\cite{pnpm},
+    \item Vite~8.3 bundler~\cite{vite},
+    \item TypeScript~6.0 fordító~\cite{typescript}.
 \end{itemize}
 
 
  A TypeScript konfigurációja szigorú módban
 (\texttt{noUnusedLocals}, \texttt{noUnusedParameters}, \texttt{noFallthroughCasesInSwitch})
 üzemel. A típushibáknak már fordítási időben ki kell derülniük!
-A kódminőséget ESLint~10 és typescript-eslint biztosítja.
+A kódminőséget ESLint~10~\cite{eslint} és typescript-eslint biztosítja.
 
 A projekt \emph{monorepo} struktúrában épül fel, amelyet a pnpm munkaterület-kezelője
 (\emph{workspace}) fog össze.
@@ -1060,22 +1060,22 @@ jobs:
 \subsubsection*{Főbb használt könyvtárak}
 
 \begin{itemize}
-    \item \textbf{React 19} 
-    a felhasználói felület kialakításához használt JavaScript-könyvtár. 
+    \item \textbf{React 19}~\cite{react}:
+    a felhasználói felület kialakításához használt JavaScript-könyvtár.
     Itt az alkalmazás különálló komponensekből épül fel, amelyek állapotát a React beépített
-     hookjai kezelik. 
-    \item \textbf{Vite 8} 
-    a projekt fejlesztéséhez és fordításához használt build eszköz. 
+     hookjai kezelik.
+    \item \textbf{Vite 8}~\cite{vite}:
+    a projekt fejlesztéséhez és fordításához használt build eszköz.
     Feladata a fejlesztői szerver biztosítása és az alkalmazás végleges verziójának előállítása.
-    \item \textbf{Tailwind CSS 4}
-     az alkalmazás megjelenésének kialakítására szolgáló CSS keretrendszer. 
-     Segítségével a stílusok egyszerűen a komponensekben adhatók meg. 
-    \item \textbf{KaTeX 0.18} 
-    matematikai képletek megjelenítésére használt könyvtár. Lehetővé teszi a 
+    \item \textbf{Tailwind CSS 4}~\cite{tailwind}:
+     az alkalmazás megjelenésének kialakítására szolgáló CSS keretrendszer.
+     Segítségével a stílusok egyszerűen a komponensekben adhatók meg.
+    \item \textbf{KaTeX 0.18}~\cite{katex}:
+    matematikai képletek megjelenítésére használt könyvtár. Lehetővé teszi a
     \LaTeX{} formátumban megadott formulák böngészőben történő megjelenítését.
-    \item \textbf{@xyflow/react 12 (React Flow)} 
-     gráfok, automaták és egyéb diagramok interaktív megjelenítéséhez használt könyvtár. 
-    \item \textbf{react-router-dom 7}
+    \item \textbf{@xyflow/react 12 (React Flow)}~\cite{reactflow}:
+     gráfok, automaták és egyéb diagramok interaktív megjelenítéséhez használt könyvtár.
+    \item \textbf{react-router-dom 7}~\cite{reactrouter}:
     az alkalmazás oldalai közötti navigációért felelős könyvtár, amely lehetővé teszi az
     egyes témakörök közötti váltást az oldal újratöltése nélkül.
 \end{itemize}
@@ -1159,7 +1159,7 @@ type LocalizedText = {
 
 \subsubsection{Tartalomblokk-típusok}
 
-A \texttt{ContentBlock} diszkriminált unió, amelynek minden változatát a
+A \texttt{ContentBlock} diszkriminált unió~\cite{ts-discriminated-unions}, amelynek minden változatát a
 \texttt{type} mező azonosítja. A megvalósult blokktípusokat
 a~\ref{tab:blocks}.~táblázat mutatja.
 
@@ -1373,7 +1373,7 @@ Ezek mind a \texttt{apps/web/src/components/} mappában vannak
 \multicolumn{3}{l}{\itshape Segédkomponensek} \\
 \midrule
 \texttt{grammar-derivation},\newline\texttt{cf-derivation} & \texttt{GrammarDerivation.tsx}  & levezetési lépések táblája \\ \cmidrule(lr){1-3}
-\texttt{dfa-simulator},\newline\texttt{nfa-lab}            & \texttt{AutomatonGraph.tsx}     & automata gráf (D3-vizualizáció) \\ \cmidrule(lr){1-3}
+\texttt{dfa-simulator},\newline\texttt{nfa-lab}            & \texttt{AutomatonGraph.tsx}     & automata gráf (React Flow) \\ \cmidrule(lr){1-3}
 \texttt{dfa-simulator},\newline\texttt{nfa-lab}            & \texttt{AutomatonView.tsx}      & automata nézetkomponens \\ \cmidrule(lr){1-3}
 \texttt{nfa-lab}                                           & \texttt{NfaTable.tsx}           & NDVA átmeneti táblázat \\ \cmidrule(lr){1-3}
 \texttt{nfa-lab}                                           & \texttt{SubsetPlayer.tsx}       & részhalmaz-konstrukció lejátszó \\ \cmidrule(lr){1-3}
@@ -1414,16 +1414,6 @@ A kvíz és a feladatnézetek a \texttt{QuizView.tsx}
 
 A kisebb segédfüggvények közül a \texttt{readRegex.ts} a reguláris kifejezések
 feldolgozását, a \texttt{showSet.ts} a halmazok szöveges megjelenítését végzi.
-
-\subsubsection{Lazy loading}
-
-A tananyagok és az interaktív modulok betöltése lusta betöltésű (lazy loading).
-Ez azt jelenti, hogy az alkalmazás indulásakor nem kerül betöltésre minden témakör teljes tartalma,
-hanem csak azok az erőforrások, amelyek az aktuálisan megnyitott oldal megjelenítéséhez
-szükségesek. Amikor a felhasználó megnyit egy témakört, az alkalmazás dinamikus import
-segítségével tölti be a hozzá tartozó tartalmi és megjelenítési komponenseket. Ez csökkenti
-a kezdeti letöltési méretet, gyorsabb indulást eredményez, és különösen előnyös ilyen nagy
-mennyiségű tananyag esetén.
 
 \subsection{Állapotkezelés és perzisztencia}
 \label{sec:impl-state}
@@ -1626,7 +1616,7 @@ A tananyagszövegekben és a vizualizátor-feliratokban matematikai szimbólumok
 (pl.\ $q_0$, $\delta$, $\Sigma^*$) jelennek meg.
 Ezek rendereléséhez a KaTeX könyvtárat választottuk a MathJax helyett:
 a KaTeX bundle-mérete lényegesen kisebb, szinkron módon renderel, és nem igényel
-hálózati elérést, ami az offline használatot is támogatja (NFK-5).
+hálózati elérést, ami az offline használatot is támogatja (NFK-3).
 
 A \texttt{MathText} komponens a szöveget \verb|$...$| határolók mentén
 darabokra bontja, a képleteket KaTeX-szel rajzolja ki, a sima szöveget pedig
@@ -1733,23 +1723,23 @@ Minden fájl egy-egy jól lehatárolt felelősségi kört fed le:
   \item \texttt{dfa.ts} — a determinisztikus véges automata típusa és
     a \texttt{runDfa} szimuláció;
   \item \texttt{nfa.ts} — a nemdet\-er\-minis\-ztikus véges automata,
-    $\varepsilon$-zárat és szimulációt beleértve;
+    $\varepsilon$-zárat és szimulációt beleértve~\cite{rabin-scott};
   \item \texttt{minimize.ts} — DVA minimalizálása Myhill–Nerode-ekvivalencia
-    alapján, elérhetetlen állapotok eltávolításával;
+    alapján, elérhetetlen állapotok eltávolításával~\cite{hopcroft-minimize};
   \item \texttt{grammer.ts} — a grammatika közös típusa és levezetési lépések
     alkalmazása;
   \item \texttt{chomsky.ts} — Chomsky-féle hierarchia besorolása
-    (0–3. típus), szabályok ellenőrzése;
-  \item \texttt{normalform3.ts} — CF-grammatika 3-as normálformára hozása
-    lépésenkénti kimenettel;
-  \item \texttt{cyk.ts} — Cocke–Younger–Kasami-algoritmus, CNF-előfeltétel
+    (0–3. típus), szabályok ellenőrzése~\cite{chomsky-cnf};
+  \item[\texttt{normalform3.ts}] - 3-as típusú grammatika 3-as normálformára
+    hozása lépésenkénti kimenettel, nem 3-as típusú bemenetre hibát ad vissza;
+  \item \texttt{cyk.ts} — Cocke–Younger–Kasami-algoritmus~\cite{younger-cyk,kasami-cyk}, CNF-előfeltétel
     ellenőrzéssel;
   \item \texttt{verem.ts} — veremautomata-szimulátor, determinizmus-ellenőrzés
     és elfogadó út keresése;
   \item \texttt{turing.ts} — Turing-gép konfigurációkezelése és lépésenkénti
     futtatása;
   \item \texttt{language.ts} — reguláris kifejezés elemzője, NFA-vá
-    alakítása és ellenpéldakereső motor;
+    alakítása~\cite{thompson-regex} és ellenpéldakereső motor;
   \item \texttt{logic.ts} — ítéletlogikai formulák kiértékelése, igazságtáblázat
     és DNF/KNF generálás;
   \item \texttt{words.ts} — szóművelet-segédfüggvények (fordított, konkatenáció,
@@ -1774,8 +1764,8 @@ lépésről lépésre futtat az automatán. A szimuláció minden feldolgozott k
 megjeleníti az aktuális állapotot, így követhetővé válik az automata működése és az 
 elfogadás vagy elutasítás oka.
 
-A determinisztikus véges automata reprezentációját a \texttt{Dfa} típus írja le, 
-amely tartalmazza az állapotok halmazát, az ábécét, az átmenetfüggvényt, a 
+A determinisztikus véges automata reprezentációját a \texttt{Dfa} típus írja le~\cite{hopcroft},
+amely tartalmazza az állapotok halmazát, az ábécét, az átmenetfüggvényt, a
 kezdőállapotot és az elfogadó állapotok halmazát.
 
 A modul működésének alapja a \texttt{runDfa()} algoritmus, ami egy determinisztikus véges
@@ -1830,7 +1820,7 @@ egy NDVA-t (például egy általános, $\varepsilon$-átmeneteket tartalmazó au
 hogyan épül fel belőle a determinisztikus automata.
 
 A modul alapja a \texttt{determinize(nfa)} függvény, amely az NDVA-t DVA-vá alakítja a
-részhalmaz-konstrukció (subset construction) algoritmusával. Visszatérési értéke
+részhalmaz-konstrukció (subset construction) algoritmusával~\cite{rabin-scott}. Visszatérési értéke
 \texttt{SubsetStep[]}: ahol minden lépés egy sor a részhalmaz-táblázatban (\texttt{SubsetRow}),
 a hozzá tartozó feldolgozatlan állapothalmazokkal. Egy sor tartalmazza az állapothalmazt,
 a betűnkénti célhalmazokat, valamint azt, hogy a halmaz kezdő-, illetve elfogadó állapota-e

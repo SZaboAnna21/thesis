@@ -38,7 +38,7 @@ Ha ezek már telepítve vannak, az alkalmazás az alábbi lépésekkel indíthat
 
   \item Belépés a projekt könyvtárába: 
   \begin{lstlisting} 
-    cd thesis/Fotoc-helper
+    cd thesis
   \end{lstlisting} 
   \item Az alkalmazás működéséhez szükséges csomagok telepítése:
   \begin{lstlisting} 
@@ -319,16 +319,16 @@ Végeredményként a modul kiírja a grammatika típusát (pl. $\mathcal{G}_2$).
 
 
 
-\subsection{3-as normálformára hozás} 
+\subsection{3-as normálformára hozás}
 
-A modul egy környezetfüggetlen grammatikát alakít 3-as normálformára,
- miközben az átalakítás minden lépése nyomon követhető.
- A grammatika megadásának menete az előzőekben leírtakkal azonos.
- 
- Az átalakítás két fő szakaszból áll: \begin{enumerate} \item \textbf{Hosszredukció:} a hosszú 
-  jobb oldalak felbontása segédnemterminálisok segítségével. 
-  \item \textbf{Láncmentesítés:} az $A \to B$ alakú egységszabályok eltávolítása. 
-\end{enumerate} 
+A modul egy 3-as típusú (reguláris) grammatikát alakít 3-as normálformára,
+miközben az átalakítás minden lépése nyomon követhető. A bemenet minden
+szabálya $A \to uB$ vagy $A \to u$ alakú kell legyen, ahol $u \in T^*$
+terminálisszó és $B$ nemterminális. A grammatika megadásának menete az
+előzőekben leírtakkal azonos. Ha a megadott grammatika nem 3-as típusú
+(például környezetfüggetlen, de nem reguláris), a modul nem kezdi el az
+átalakítást, hanem a következő hibaüzenetet jeleníti meg:
+\textit{„A nyelvtan nem 3-as típusú, ezért nem hozható NF3 alakra.''}
 
 Minden lépéshez rövid magyarázat tartozik, az új szabályok kiemelve, a törölt szabályok áthúzva jelennek meg.
  A láncmentesítés során a program megjeleníti a kiszámított lánchalmazokat is.
